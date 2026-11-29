@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESS Systems | Sistemas sob medida</title>
+  <meta name="description" content="ESS Systems desenvolve sistemas sob medida para empresas: previsão de vendas, gestão de estoque, agendamentos e automações.">
+  <meta property="og:title" content="ESS Systems">
+  <meta property="og:description" content="Sistemas sob medida para o jeito que sua empresa trabalha.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#inicio" aria-label="ESS Systems, início">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="6" rx="1.5"/><rect x="3" y="13" width="17" height="6" rx="1.5"/><rect x="3" y="21" width="22" height="6" rx="1.5"/></svg>
+        ESS Systems
+      </a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+      <nav id="menu" class="nav" aria-label="Principal">
+        <a href="#sistemas">Sistemas</a>
+        <a href="#como-trabalho">Como trabalho</a>
+        <a href="#sobre">Sobre</a>
+        <a class="nav__cta" href="#contato">Falar comigo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text">
+          <h1 class="hero__title">ESS<br>Systems</h1>
+          <p class="hero__lead">Sistemas sob medida para o jeito que a sua empresa já trabalha. Menos planilha solta, menos retrabalho, mais tempo para vender.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#contato">Conversar sobre um projeto</a>
+            <a class="btn btn--ghost" href="#sistemas">Ver sistemas</a>
+          </div>
+        </div>
+
+        <!-- Painel: um processo real acontecendo, passo a passo -->
+        <figure class="flow" aria-label="Exemplo de um processo automatizado">
+          <figcaption class="flow__head">
+            <span class="flow__dot" aria-hidden="true"></span>
+            Pedido #1042 em andamento
+          </figcaption>
+          <ol class="flow__steps">
+            <li><span class="flow__tick" aria-hidden="true"></span><div><strong>Pedido recebido</strong><small>Loja online, 14:02</small></div></li>
+            <li><span class="flow__tick" aria-hidden="true"></span><div><strong>Estoque atualizado</strong><small>3 itens reservados</small></div></li>
+            <li><span class="flow__tick" aria-hidden="true"></span><div><strong>Nota fiscal emitida</strong><small>Enviada ao cliente por e-mail</small></div></li>
+            <li><span class="flow__tick" aria-hidden="true"></span><div><strong>Previsão recalculada</strong><small>Reposição sugerida para sexta</small></div></li>
+          </ol>
+          <p class="flow__foot">Tudo isso sem ninguém digitar nada duas vezes.</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SISTEMAS -->
+    <section id="sistemas" class="section">
+      <div class="wrap">
+        <header class="section__head">
+          <h2>Sistemas que eu desenvolvo</h2>
+          <p>Cada sistema começa por um problema concreto do dia a dia. Alguns exemplos do que dá para construir:</p>
+        </header>
+
+        <!--
+          COMO EDITAR: cada <article class="system"> é um sistema.
+          Troque nome, problema, solução e tecnologias.
+          Para colocar um print, substitua o bloco .system__shot--empty por:
+          <img class="system__shot" src="assets/prints/nome-do-arquivo.png" alt="Descrição do print">
+        -->
+        <div class="systems">
+          <article class="system">
+            <div class="system__body">
+              <h3>Previsão de vendas</h3>
+              <p class="system__problem"><span>O problema</span>Compras feitas no “achismo”: falta produto que vende e sobra o que encalha.</p>
+              <p class="system__solution"><span>A solução</span>Lê o histórico de vendas, mostra a tendência de cada produto e sugere quanto comprar para o próximo mês.</p>
+              <ul class="tags" aria-label="Tecnologias">
+                <li>Python</li><li>Pandas</li><li>Dashboard web</li>
+              </ul>
+              <a class="system__link" href="#contato">Quero um desses</a>
+            </div>
+            <div class="system__shot system__shot--empty" role="img" aria-label="Espaço reservado para print do sistema">
+              <span>Print ou demo em breve</span>
+            </div>
+          </article>
+
+          <article class="system">
+            <div class="system__body">
+              <h3>Gestão de estoque e pedidos</h3>
+              <p class="system__problem"><span>O problema</span>Estoque controlado em várias planilhas que nunca batem com o que tem na prateleira.</p>
+              <p class="system__solution"><span>A solução</span>Um painel único para entradas, saídas e pedidos, com alerta de estoque mínimo e relatório de giro.</p>
+              <ul class="tags" aria-label="Tecnologias">
+                <li>JavaScript</li><li>Banco de dados</li><li>Relatórios</li>
+              </ul>
+              <a class="system__link" href="#contato">Quero um desses</a>
+            </div>
+            <div class="system__shot system__shot--empty" role="img" aria-label="Espaço reservado para print do sistema">
+              <span>Print ou demo em breve</span>
+            </div>
+          </article>
+
+          <article class="system">
+            <div class="system__body">
+              <h3>Agenda e atendimento</h3>
+              <p class="system__problem"><span>O problema</span>Clientes marcando horário por mensagem, com conflito de agenda e esquecimentos.</p>
+              <p class="system__solution"><span>A solução</span>Agendamento online com confirmação automática, lembrete no dia e histórico de cada cliente.</p>
+              <ul class="tags" aria-label="Tecnologias">
+                <li>Web responsivo</li><li>Notificações</li><li>Integrações</li>
+              </ul>
+              <a class="system__link" href="#contato">Quero um desses</a>
+            </div>
+            <div class="system__shot system__shot--empty" role="img" aria-label="Espaço reservado para print do sistema">
+              <span>Print ou demo em breve</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="systems__note">Não achou o que precisa? A maior parte dos projetos começa com “a gente faz isso numa planilha, mas…”. <a href="#contato">Me conte o seu caso.</a></p>
+      </div>
+    </section>
+
+    <!-- COMO TRABALHO (sequência real, por isso numerada) -->
+    <section id="como-trabalho" class="section section--tint">
+      <div class="wrap">
+        <header class="section__head">
+          <h2>Como funciona um projeto</h2>
+        </header>
+        <ol class="steps">
+          <li><h3>Conversa</h3><p>Entendo o processo atual, onde ele trava e o que precisa mudar.</p></li>
+          <li><h3>Protótipo</h3><p>Você vê as telas principais funcionando antes do sistema completo.</p></li>
+          <li><h3>Entrega</h3><p>Sistema no ar, dados migrados e equipe treinada para usar.</p></li>
+          <li><h3>Suporte</h3><p>Ajustes, melhorias e acompanhamento depois da entrega.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="section">
+      <div class="wrap about">
+        <div class="about__photo" role="img" aria-label="Espaço reservado para foto">
+          <span>ES</span>
+        </div>
+        <div class="about__text">
+          <h2>Sobre</h2>
+          <!-- Troque este texto pela sua apresentação -->
+          <p>Sou Eduardo, desenvolvedor por trás da ESS Systems. Construo sistemas para empresas que cresceram mais rápido do que as próprias ferramentas e precisam organizar vendas, estoque e atendimento sem depender de mil planilhas.</p>
+          <p>Gosto de começar pequeno, entregar algo útil rápido e evoluir junto com o cliente.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="section section--ink">
+      <div class="wrap contact">
+        <div>
+          <h2>Vamos conversar sobre o seu sistema</h2>
+          <p>Conte em poucas linhas o que hoje dá trabalho na sua empresa. Respondo em até um dia útil.</p>
+        </div>
+        <!-- Troque os links abaixo pelos seus dados reais -->
+        <ul class="contact__list">
+          <li><a href="mailto:contato@exemplo.com"><span>E-mail</span>contato@exemplo.com</a></li>
+          <li><a href="https://wa.me/5500000000000" target="_blank" rel="noopener"><span>WhatsApp</span>(00) 00000-0000</a></li>
+          <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener"><span>LinkedIn</span>Seu perfil</a></li>
+          <li><a href="https://github.com/zEduardoSSilva" target="_blank" rel="noopener"><span>GitHub</span>zEduardoSSilva</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="ano">2026</span> ESS Systems</span>
+      <a href="#inicio">Voltar ao topo</a>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
