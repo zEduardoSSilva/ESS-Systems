@@ -10,15 +10,26 @@ Site estático (HTML, CSS e JavaScript puro), sem build, pronto para o GitHub Pa
 2. Em **Source**, escolha **Deploy from a branch**, branch `main`, pasta `/ (root)`.
 3. Salve. O site fica em `https://zeduardossilva.github.io/ESS-Systems/`.
 
-## Editar o conteúdo
+## Adicionar ou remover sistemas pelo site
 
-Tudo está em `index.html`, com comentários indicando o que trocar:
+1. Abra o site com `#admin` no final do endereço: `https://zeduardossilva.github.io/ESS-Systems/#admin`.
+2. Na primeira vez, clique em **Configurar acesso ao GitHub** e cole um token *fine-grained*
+   (GitHub > Settings > Developer settings > Personal access tokens > Fine-grained tokens),
+   com acesso só ao repositório `ESS-Systems` e permissão **Contents: Read and write**.
+   O token fica salvo apenas no seu navegador.
+3. Clique em **Adicionar sistema**, preencha e salve. O site grava o `sistemas.js` no GitHub
+   e a versão nova aparece para todos em 1 a 2 minutos. Cada card também ganha um botão **Remover**.
 
-- **Sistemas**: cada `<article class="system">` é um sistema (nome, problema, solução, tecnologias).
-- **Prints**: salve imagens em `assets/prints/` e troque o bloco `system__shot--empty` por
-  `<img class="system__shot" src="assets/prints/arquivo.png" alt="Descrição">`.
+Sem token, o botão salvar baixa o `sistemas.js` atualizado para você subir no repositório.
+Também dá para editar o `sistemas.js` à mão.
+
+## Editar o resto do conteúdo
+
+Em `index.html`, os trechos a trocar estão marcados com `⚠ PREENCHER`:
+
 - **Sobre**: texto e foto (troque o bloco `about__photo` por um `<img>`).
-- **Contato**: e-mail, WhatsApp, LinkedIn e GitHub.
+- **Contato**: e-mail, WhatsApp e LinkedIn.
+- **Prints**: salve imagens em `assets/prints/` e informe o caminho no campo "Print" do sistema.
 
 ## Ver localmente
 

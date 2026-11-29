@@ -316,3 +316,41 @@ a { color: inherit; }
   .js .flow__steps li .flow__tick,
   .js .flow__steps li .flow__tick::after { transition: none; }
 }
+
+/* Modo de edição (#admin) */
+.admin-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  padding: 16px; margin-bottom: 24px;
+  border: 2px dashed var(--signal); border-radius: var(--radius-m);
+  background: var(--surface);
+}
+.admin-bar[hidden] { display: none; }
+.admin-bar .btn { font: inherit; font-weight: 600; cursor: pointer; }
+.admin-bar__status { margin: 0; color: var(--muted); font-size: var(--step--1); flex-basis: 100%; }
+.admin-bar__status:empty { display: none; }
+
+.system__remove {
+  display: block; margin-top: 14px;
+  font: inherit; font-size: var(--step--1); font-weight: 600;
+  color: #b42318; background: none; border: 1px solid currentColor;
+  border-radius: var(--radius-s); padding: 4px 10px; cursor: pointer;
+}
+
+.admin-dialog {
+  width: min(560px, calc(100vw - 32px));
+  border: 1px solid var(--line); border-radius: var(--radius-m);
+  background: var(--surface); color: var(--text); padding: 24px;
+}
+.admin-dialog::backdrop { background: rgb(15 23 38 / 0.55); }
+.admin-form { display: grid; gap: 14px; }
+.admin-form h2 { font-size: var(--step-2); margin: 0; }
+.admin-form label { display: grid; gap: 6px; font-weight: 600; color: var(--ink); }
+.admin-form small { font-weight: 400; color: var(--muted); }
+.admin-form input,
+.admin-form textarea {
+  font: inherit; font-weight: 400; color: var(--text);
+  background: var(--bg); border: 1px solid var(--line);
+  border-radius: var(--radius-s); padding: 10px 12px; width: 100%;
+}
+.admin-form__actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.admin-form__actions .btn { font: inherit; font-weight: 600; cursor: pointer; }

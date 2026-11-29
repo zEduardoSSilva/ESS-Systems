@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ESS Systems | Sistemas sob medida</title>
-  <meta name="description" content="ESS Systems desenvolve sistemas sob medida para empresas: previsão de vendas, gestão de estoque, agendamentos e automações.">
+  <meta name="description" content="ESS Systems desenvolve sistemas sob medida para empresas: gestão, atendimento, arquivos e automações.">
   <meta property="og:title" content="ESS Systems">
   <meta property="og:description" content="Sistemas sob medida para o jeito que sua empresa trabalha.">
   <meta property="og:type" content="website">
@@ -73,50 +73,17 @@
         </header>
 
         <!--
-          COMO EDITAR: cada <article class="system"> é um sistema.
-          Troque nome, problema, solução e tecnologias.
-          Para colocar um print, substitua o bloco .system__shot--empty por:
-          <img class="system__shot" src="assets/prints/nome-do-arquivo.png" alt="Descrição do print">
+          Os sistemas vêm do arquivo sistemas.js. Para adicionar pelo próprio site,
+          abra o site com #admin no final do endereço (ex.: .../ESS-Systems/#admin).
         -->
-        <div class="systems">
-          <article class="system">
-            <div class="system__body">
-              <h3>Painel de indicadores logísticos</h3>
-              <p class="system__problem"><span>O problema</span>Faturamento, entregas, km rodado e ocupação da frota espalhados em bancos Access e planilhas, sem uma visão única.</p>
-              <p class="system__solution"><span>A solução</span>Sistema web que conecta ao banco Access existente, importa os dados e organiza cadastro e consulta por faturamento bruto e líquido, região, entregas, km rodado e ocupação, com um painel de controle central.</p>
-              <ul class="tags" aria-label="Tecnologias">
-                <li>Python</li><li>Flask</li><li>Microsoft Access</li><li>Pandas</li>
-              </ul>
-              <!-- ⚠ PREENCHER: coloque a URL do sistema publicado no href e apague o atributo hidden para o link aparecer. -->
-              <a class="system__link" href="#" target="_blank" rel="noopener" hidden>Acessar o sistema</a>
-            </div>
-            <div class="system__shot system__shot--empty" role="img" aria-label="Espaço reservado para print do sistema">
-              <span>Print em breve</span>
-            </div>
-          </article>
-
-          <article class="system">
-            <div class="system__body">
-              <h3>AgriCalc Pro</h3>
-              <p class="system__problem"><span>O problema</span>Calcular sementes, adubo e dosagem de defensivos para cada talhão na mão, com risco de erro e desperdício.</p>
-              <p class="system__solution"><span>A solução</span>Calculadoras de plantio, adubação e diluição de defensivos a partir da área (alqueires ou hectares), com recomendações geradas por inteligência artificial para cada cenário.</p>
-              <ul class="tags" aria-label="Tecnologias">
-                <li>Next.js</li><li>TypeScript</li><li>Firebase</li><li>IA generativa (Genkit)</li>
-              </ul>
-              <!-- ⚠ PREENCHER: coloque a URL do sistema publicado no href e apague o atributo hidden para o link aparecer. -->
-              <a class="system__link" href="#" target="_blank" rel="noopener" hidden>Acessar o sistema</a>
-            </div>
-            <div class="system__shot system__shot--empty" role="img" aria-label="Espaço reservado para print do sistema">
-              <span>Print em breve</span>
-            </div>
-          </article>
-
-          <!--
-            ⚠ ESPAÇO PARA MAIS SISTEMAS: copie um <article class="system"> acima
-            e preencha com os próximos projetos (ex.: Logistic Control, Rota Certa,
-            Nutrivida, Cabinetry Management), depois que decidir quais podem aparecer.
-          -->
+        <div class="admin-bar" id="admin-bar" hidden>
+          <button type="button" class="btn btn--primary" id="btn-adicionar">Adicionar sistema</button>
+          <button type="button" class="btn btn--ghost" id="btn-token">Configurar acesso ao GitHub</button>
+          <p class="admin-bar__status" id="admin-status" role="status"></p>
         </div>
+
+        <div class="systems" id="lista-sistemas"></div>
+        <noscript><p>Ative o JavaScript para ver a lista de sistemas.</p></noscript>
 
         <p class="systems__note">Não achou o que precisa? A maior parte dos projetos começa com “a gente faz isso numa planilha, mas…”. <a href="#contato">Me conte o seu caso.</a></p>
       </div>
@@ -170,6 +137,22 @@
     </section>
   </main>
 
+  <dialog class="admin-dialog" id="dialog-sistema" aria-labelledby="dialog-titulo">
+    <form method="dialog" id="form-sistema" class="admin-form">
+      <h2 id="dialog-titulo">Adicionar sistema</h2>
+      <label>Nome do sistema<input name="nome" required maxlength="80"></label>
+      <label>Link do sistema<input name="link" type="url" required placeholder="https://"></label>
+      <label>O problema que resolve<textarea name="problema" rows="2" required></textarea></label>
+      <label>A solução<textarea name="solucao" rows="3" required></textarea></label>
+      <label>Tecnologias <small>(separadas por vírgula)</small><input name="tecnologias" placeholder="React, Firebase"></label>
+      <label>Print <small>(opcional: caminho como assets/prints/arquivo.png ou URL da imagem)</small><input name="imagem"></label>
+      <div class="admin-form__actions">
+        <button type="button" class="btn btn--ghost" value="cancel" id="btn-cancelar">Cancelar</button>
+        <button type="submit" class="btn btn--primary">Salvar sistema</button>
+      </div>
+    </form>
+  </dialog>
+
   <footer class="footer">
     <div class="wrap footer__inner">
       <span>© <span id="ano">2026</span> ESS Systems</span>
@@ -177,6 +160,7 @@
     </div>
   </footer>
 
+  <script src="sistemas.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>
