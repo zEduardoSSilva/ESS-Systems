@@ -10,11 +10,27 @@ window.SISTEMAS = [
     "imagem": ""
   },
   {
-    "nome": "ESS File Manager",
-    "problema": "Arquivos da empresa espalhados entre e-mail, pendrive e computadores, sem controle de quem acessa o quê.",
-    "solucao": "Gerenciador de arquivos online com login, para guardar, organizar e compartilhar documentos com segurança de qualquer lugar.",
-    "tecnologias": ["Web", "Login seguro"],
-    "link": "https://file-manager-ess.duckdns.org/login",
+    "nome": "ESS Logistics Control",
+    "problema": "Rotina de centro de distribuição controlada em planilhas e mensagens soltas: status de pedidos, devoluções e despesas sem visão única, e relatórios montados à mão todo dia.",
+    "solucao": "Sistema de gestão logística com painel das filiais, status de pedidos, devoluções e conferência de despesas. Gera relatórios em PDF e Excel sozinho e avisa a equipe pelo WhatsApp no horário certo.",
+    "tecnologias": ["React", "TypeScript", "Node.js", "n8n", "WhatsApp"],
+    "link": "",
+    "imagem": ""
+  },
+  {
+    "nome": "Cabinetry Management",
+    "problema": "Marcenaria controlando pedidos, produção e estoque em papel, sem saber em que etapa está cada móvel.",
+    "solucao": "Sistema para marcenaria com pedidos e etiquetas, acompanhamento da produção, almoxarifado, despacho e painel de gestão.",
+    "tecnologias": ["React", "FastAPI", "PostgreSQL", "Docker"],
+    "link": "",
+    "imagem": ""
+  },
+  {
+    "nome": "Nexus",
+    "problema": "Tarefas repetitivas tomando o dia: responder mensagens, postar nas redes, buscar informação em vários sistemas.",
+    "solucao": "Assistente com inteligência artificial que conversa pelo Telegram, aciona automações, publica nas redes sociais após aprovação e consulta os outros sistemas da empresa.",
+    "tecnologias": ["Inteligência artificial", "n8n", "Telegram", "Node.js"],
+    "link": "",
     "imagem": ""
   }
 ];
