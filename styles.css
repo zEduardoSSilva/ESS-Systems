@@ -205,6 +205,10 @@ body:has(.zap) .footer { padding-bottom: 92px; }
 .more__list { list-style: none; margin: 0; padding: 0; }
 .more__list a { display: inline-block; padding: 9px 0; font-weight: 600; }
 
+/* Página não encontrada */
+.lost { padding-bottom: 48px; }
+.lost__draw { display: block; width: min(100%, 520px); height: auto; margin-top: 16px; }
+
 /* Modo de edição (#admin) */
 .admin-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; margin-bottom: 32px; background: var(--fundo); color: var(--gelo); }
 .admin-bar[hidden] { display: none; }

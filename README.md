@@ -26,6 +26,7 @@ Sem token, o botão salvar baixa o `sistemas.js` atualizado para você subir no 
 Também dá para editar o `sistemas.js` à mão. O desenho do card fica no `cartao.js`.
 
 Campos opcionais de cada sistema, só no arquivo: `pagina` (nome do endereço), `situacao`,
+`desenho` (estação da planta: `logistica`, `marcenaria`, `nutricionistas` ou `assistente`),
 `depois` e `recursos` (textos da página do sistema), `telas` (lista com `imagem` e `legenda`)
 e `resultado`. A parte sem conteúdo não aparece.
 
@@ -40,6 +41,7 @@ Em `index.html`, os trechos a trocar estão marcados com `⚠ PREENCHER`:
 
 - **Sobre**: texto e foto (troque o bloco `about__photo` por um `<img>`).
 - **Contato**: e-mail, WhatsApp e LinkedIn.
+- **Desenhos**: a planta e as estações saem do `planta.js`.
 - **Prints**: salve imagens em `assets/prints/` e informe o caminho no campo "Print" do sistema.
 
 ## Ver localmente

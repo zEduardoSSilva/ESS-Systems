@@ -66,6 +66,15 @@ const estacao = {
 
 const svg = (caixaVista, conteudo, classe = "") => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${caixaVista}"${classe}>${conteudo}</svg>`;
 
+// Palete vazio, para a página não encontrada
+const vazia = () => {
+  let s = bloco(0, 0, 0, 34, 30, 1, C.base);
+  for (const y of [5, 13, 21]) s += bloco(5, y, 1, 24, 3, 1.6, C.madeira);
+  for (let i = 0; i < 6; i++) s += bloco(5 + i * 4.2, 5, 2.6, 3, 19, 0.9, C.madeira);
+  return svg("-280 -60 600 420", s);
+};
+exports.vazia = vazia;
+
 // Vista de uma estação sozinha, para o card e a página do sistema
 exports.desenhos = Object.keys(estacao);
 exports.estacao = (nome) => svg("-275 -355 660 740", estacao[nome](0, 0));

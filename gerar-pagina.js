@@ -56,6 +56,7 @@ gravar("index.html", preencher(inicial, {
 }).replace(MARCA, () => MARCA.replace("></div>", `>\n${sistemas.map(cartaoSistema).join("\n")}\n</div>`)));
 
 /* Desenho de cada estação */
+gravar("assets/planta/vazia.svg", planta.vazia());
 planta.desenhos.forEach((d) => gravar(`assets/planta/${d}.svg`, planta.estacao(d)));
 sistemas.forEach((s) => {
   if (s.desenho && !planta.desenhos.includes(s.desenho)) throw new Error(`Não existe o desenho ${s.desenho}.`);
