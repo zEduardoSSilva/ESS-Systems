@@ -17,8 +17,8 @@
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fontes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fontes/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fontes/big-shoulders-stencil.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fontes/overpass.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   {{dados}}
 </head>
@@ -45,35 +45,36 @@
   <main id="conteudo">
     <!-- HERO -->
     <section id="inicio" class="hero">
-      <div class="wrap hero__grid">
-        <div class="hero__text">
-          <h1 class="hero__title">Um sistema feito para o seu negócio, no lugar da planilha</h1>
+      <div class="wrap">
+        <h1 class="hero__title">Um sistema feito para o seu negócio, no lugar da planilha</h1>
+        <div class="hero__row">
           <p class="hero__lead">Menos retrabalho e mais tempo para vender, do jeito que a sua empresa já trabalha.</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#contato">Conversar sobre um projeto</a>
             <a class="btn btn--ghost" href="#sistemas">Ver sistemas</a>
           </div>
         </div>
-
-        <!-- Painel: um processo real acontecendo, passo a passo -->
-        <figure class="flow" aria-label="Exemplo de um processo automatizado">
-          <figcaption class="flow__head">
-            <span class="flow__dot" aria-hidden="true"></span>
-            Pedido #1042 em andamento
-          </figcaption>
-          <ol class="flow__steps">
-            <li><span class="flow__tick" aria-hidden="true"></span><div><strong>Pedido recebido</strong><small>Loja online, 14:02</small></div></li>
-            <li><span class="flow__tick" aria-hidden="true"></span><div><strong>Estoque atualizado</strong><small>3 itens reservados</small></div></li>
-            <li><span class="flow__tick" aria-hidden="true"></span><div><strong>Nota fiscal emitida</strong><small>Enviada ao cliente por e-mail</small></div></li>
-            <li><span class="flow__tick" aria-hidden="true"></span><div><strong>Previsão recalculada</strong><small>Reposição sugerida para sexta</small></div></li>
-          </ol>
-          <p class="flow__foot">Tudo isso sem ninguém digitar nada duas vezes.</p>
-        </figure>
       </div>
+      <!-- Esteira: um processo passando por quatro etapas, uma única vez -->
+      <figure class="line" aria-label="Exemplo de um processo automatizado">
+        <svg class="line__belt" viewBox="0 0 1440 304" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="line__box"><rect x="1190" y="114" width="130" height="104" fill="#cf9a5e" stroke="#1f2224" stroke-width="6"/><path d="M1242 114h26v33h-26z" fill="#f0cf9f" stroke="#1f2224" stroke-width="4"/><rect x="1274" y="176" width="34" height="28" fill="#fff" stroke="#1f2224" stroke-width="4"/></g><g class="line__box"><rect x="852" y="140" width="96" height="78" fill="#cf9a5e" stroke="#1f2224" stroke-width="6"/><path d="M890 140h19v25h-19z" fill="#f0cf9f" stroke="#1f2224" stroke-width="4"/><rect x="902" y="176" width="34" height="28" fill="#fff" stroke="#1f2224" stroke-width="4"/></g><g class="line__box"><rect x="487" y="126" width="116" height="92" fill="#cf9a5e" stroke="#1f2224" stroke-width="6"/><path d="M533 126h23v29h-23z" fill="#f0cf9f" stroke="#1f2224" stroke-width="4"/><rect x="557" y="176" width="34" height="28" fill="#fff" stroke="#1f2224" stroke-width="4"/></g><g class="line__box"><rect x="145" y="148" width="90" height="70" fill="#cf9a5e" stroke="#1f2224" stroke-width="6"/><path d="M181 148h18v22h-18z" fill="#f0cf9f" stroke="#1f2224" stroke-width="4"/><rect x="189" y="176" width="34" height="28" fill="#fff" stroke="#1f2224" stroke-width="4"/></g><path d="M102 226V46h176v180" fill="none" stroke="#1f2224" stroke-width="16"/><rect x="150" y="24" width="80" height="40" fill="#1f2224"/><path d="M166 64l-22 130h92L214 64z" fill="#fff" fill-opacity=".5"/><path d="M457 226V46h176v180" fill="none" stroke="#1f2224" stroke-width="16"/><rect x="505" y="24" width="80" height="40" fill="#1f2224"/><path d="M521 64l-22 130h92L569 64z" fill="#fff" fill-opacity=".5"/><path d="M812 226V46h176v180" fill="none" stroke="#1f2224" stroke-width="16"/><rect x="860" y="24" width="80" height="40" fill="#1f2224"/><path d="M876 64l-22 130h92L924 64z" fill="#fff" fill-opacity=".5"/><path d="M1167 226V46h176v180" fill="none" stroke="#1f2224" stroke-width="16"/><rect x="1215" y="24" width="80" height="40" fill="#1f2224"/><path d="M1231 64l-22 130h92L1279 64z" fill="#fff" fill-opacity=".5"/><rect x="-10" y="218" width="1460" height="50" fill="#1f2224"/><g class="line__roll"><circle cx="20" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M11 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="80" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M71 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="140" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M131 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="200" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M191 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="260" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M251 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="320" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M311 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="380" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M371 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="440" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M431 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="500" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M491 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="560" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M551 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="620" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M611 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="680" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M671 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="740" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M731 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="800" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M791 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="860" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M851 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="920" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M911 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="980" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M971 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="1040" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M1031 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="1100" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M1091 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="1160" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M1151 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="1220" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M1211 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="1280" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M1271 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="1340" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M1331 243h18" stroke="#1f2224" stroke-width="5"/></g><g class="line__roll"><circle cx="1400" cy="243" r="15" fill="#d3d8d9" stroke="#1f2224" stroke-width="5"/><path d="M1391 243h18" stroke="#1f2224" stroke-width="5"/></g><path d="M90 270v30m-14 0h28" stroke="#1f2224" stroke-width="10"/><path d="M270 270v30m-14 0h28" stroke="#1f2224" stroke-width="10"/><path d="M450 270v30m-14 0h28" stroke="#1f2224" stroke-width="10"/><path d="M630 270v30m-14 0h28" stroke="#1f2224" stroke-width="10"/><path d="M810 270v30m-14 0h28" stroke="#1f2224" stroke-width="10"/><path d="M990 270v30m-14 0h28" stroke="#1f2224" stroke-width="10"/><path d="M1170 270v30m-14 0h28" stroke="#1f2224" stroke-width="10"/><path d="M1350 270v30m-14 0h28" stroke="#1f2224" stroke-width="10"/></svg>
+        <figcaption class="line__board">
+          <div class="wrap">
+            <p class="line__head">Exemplo: o pedido 1042 andando sozinho</p>
+            <ol class="line__steps">
+              <li><strong>Pedido recebido</strong><small>Loja online, 14:02</small></li>
+              <li><strong>Estoque atualizado</strong><small>3 itens reservados</small></li>
+              <li><strong>Nota fiscal emitida</strong><small>Enviada ao cliente por e-mail</small></li>
+              <li><strong>Previsão recalculada</strong><small>Reposição sugerida para sexta</small></li>
+            </ol>
+            <p class="line__foot">Tudo isso sem ninguém digitar nada duas vezes.</p>
+          </div>
+        </figcaption>
+      </figure>
     </section>
 
     <!-- SERVIÇOS -->
-    <section id="servicos" class="section section--tint">
+    <section id="servicos" class="section">
       <div class="wrap">
         <header class="section__head">
           <h2>O que eu posso fazer pela sua empresa</h2>
@@ -88,7 +89,7 @@
     </section>
 
     <!-- SISTEMAS -->
-    <section id="sistemas" class="section">
+    <section id="sistemas" class="section section--systems">
       <div class="wrap">
         <header class="section__head">
           <h2>Sistemas que eu desenvolvo</h2>
@@ -114,7 +115,7 @@
     </section>
 
     <!-- COMO TRABALHO (sequência real, por isso numerada) -->
-    <section id="como-trabalho" class="section section--tint">
+    <section id="como-trabalho" class="section section--floor">
       <div class="wrap">
         <header class="section__head">
           <h2>Como funciona um projeto</h2>
@@ -144,7 +145,7 @@
     </section>
 
     <!-- ORÇAMENTO: aparece quando o site.js tiver um WhatsApp real -->
-    <section id="orcamento" class="section section--tint" hidden>
+    <section id="orcamento" class="section section--quote" hidden>
       <div class="wrap quote">
         <div>
           <h2>Peça um orçamento em três perguntas</h2>
