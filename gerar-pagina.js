@@ -1,10 +1,11 @@
 // Monta o site publicado a partir do sistemas.js e do site.js. Roda sozinho no Dockerfile.
 //   index.html         com os sistemas já escritos, para o Google ler sem JavaScript
 //   sistemas/*.html    uma página para cada sistema (modelo em sistema.html)
-//   sitemap.xml e robots.txt
+//   404.html, sitemap.xml e robots.txt
 // Uso: node gerar-pagina.js <pasta de saída>
 const fs = require("node:fs");
 const path = require("node:path");
+const crypto = require("node:crypto");
 
 globalThis.window = globalThis;
 require("./site.js");
@@ -27,7 +28,14 @@ nomes.forEach((n, i) => {
 });
 
 const ler = (arquivo) => fs.readFileSync(path.join(__dirname, arquivo), "utf8");
+// Cada arquivo leva a marca do próprio conteúdo no endereço (styles.css?v=1a2b3c4d). Quando ele muda,
+// o endereço muda junto, e ninguém vê a página nova com o visual antigo guardado no navegador.
+const PROPRIOS = /((?:href|src|content)="(?:https:\/\/[^"/]+\/|\.\.\/|\/)?)(styles\.css|(?:site|sistemas|cartao|script|orcamento)\.js|assets\/(?:favicon\.svg|capa\.png))"/g;
+const marca = (arquivo) => crypto.createHash("sha256").update(fs.readFileSync(path.join(__dirname, arquivo))).digest("hex").slice(0, 8);
+const comMarca = (html) => html.replace(PROPRIOS, (_, antes, arquivo) => `${antes}${arquivo}?v=${marca(arquivo)}"`);
+
 function gravar(arquivo, conteudo) {
+  if (arquivo.endsWith(".html")) conteudo = comMarca(conteudo);
   const destino = path.join(saida, arquivo);
   fs.mkdirSync(path.dirname(destino), { recursive: true });
   fs.writeFileSync(destino, conteudo);
@@ -98,6 +106,9 @@ sistemas.forEach((s, i) => {
     }),
   }));
 });
+
+/* Página não encontrada */
+gravar("404.html", ler("404.html"));
 
 /* Para o Google */
 const paginas = [`${base}/`, ...nomes.map((n) => `${base}/sistemas/${n}.html`)];
