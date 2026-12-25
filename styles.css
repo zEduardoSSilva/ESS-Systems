@@ -253,6 +253,7 @@ a { color: inherit; }
   padding: 3px 10px; border-radius: 999px;
   border: 1px solid var(--line); background: var(--surface); color: var(--text);
 }
+.system__actions { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; }
 .system__link { font-weight: 600; color: var(--ink); text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 .system__shot {
@@ -309,6 +310,54 @@ a { color: inherit; }
 .contact__list a span { color: #9aa8bc; font-weight: 400; }
 .contact__list a:hover { color: var(--signal); }
 
+/* Pedido de orçamento */
+.quote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.quote__form { display: grid; gap: 20px; }
+.quote__form > label, .quote__form legend { font-weight: 600; color: var(--ink); }
+.quote__form > label { display: grid; gap: 6px; }
+.quote__form input:not([type="radio"]), .quote__form textarea {
+  font: inherit; font-weight: 400; color: var(--text); width: 100%;
+  background: var(--surface); border: 1px solid var(--muted);
+  border-radius: var(--radius-s); padding: 11px 12px;
+}
+.quote__form fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.quote__form legend { padding: 0; margin-bottom: 4px; }
+.quote__form fieldset label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.quote__form input[type="radio"] { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.quote__preview { border-top: 1px solid var(--line); padding-top: 16px; }
+.quote__preview strong { color: var(--ink); font-size: var(--step--1); font-weight: 600; }
+.quote__preview p { margin: 4px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.quote__form .btn { justify-self: start; }
+
+/* Botão fixo do WhatsApp */
+.zap {
+  position: fixed; right: 16px; bottom: 16px; z-index: 40;
+  background: #17694a; color: #ffffff; text-decoration: none; font-weight: 600;
+  padding: 12px 18px; border-radius: 999px; box-shadow: 0 0 0 2px var(--bg);
+}
+.zap:hover { background: #125339; }
+body:has(.zap) .footer { padding-bottom: 80px; }
+
+/* Página de um sistema */
+.back { font-weight: 600; color: var(--muted); }
+.back:hover { color: var(--ink); }
+.detail { padding: clamp(40px, 7vw, 80px) 0 clamp(48px, 7vw, 88px); }
+.detail .hero__title { max-width: 16ch; }
+.change { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 80px); }
+.change p { font-size: var(--step-1); }
+.change > :first-child p { color: var(--muted); }
+.checks { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.checks li { padding: 12px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+.screens { display: grid; gap: 32px; }
+.screens figure { margin: 0; }
+.screens img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: var(--radius-m); }
+.screens figcaption { margin-top: 8px; color: var(--muted); }
+.more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 80px); }
+.more h2 { font-size: var(--step-2); }
+.more__list { list-style: none; margin: 0; padding: 0; }
+.more__list a { display: block; padding: 10px 0; font-weight: 600; color: var(--ink); text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.btn--signal { background: var(--signal); color: var(--signal-ink); }
+
 /* Footer */
 .footer { padding: 24px 0; color: var(--muted); font-size: var(--step--1); border-top: 1px solid var(--line); }
 .footer__inner { display: flex; justify-content: space-between; gap: 16px; }
@@ -329,7 +378,7 @@ a { color: inherit; }
     padding: 8px var(--gutter) 16px;
   }
   .nav.is-open { display: flex; }
-  .services { grid-template-columns: minmax(0, 1fr); }
+  .services, .quote, .change, .more { grid-template-columns: minmax(0, 1fr); }
   .nav a { padding: 12px 0; }
   .nav .nav__cta { text-align: center; margin-top: 8px; }
   .about { grid-template-columns: minmax(0, 1fr); }

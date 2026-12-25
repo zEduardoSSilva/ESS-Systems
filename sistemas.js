@@ -3,6 +3,9 @@
 window.SISTEMAS = [
   {
     "nome": "Nutrivida Health Hub",
+    "pagina": "nutricionistas",
+    "depois": "Plataforma com área do nutricionista e área do paciente.",
+    "recursos": ["Plano alimentar", "Diário alimentar", "Avaliação e composição corporal", "Prontuário", "Materiais de orientação", "Chat em tempo real"],
     "titulo": "Gestão para Nutricionistas",
     "segmento": "Nutrição",
     "problema": "Nutricionista acompanhando pacientes por WhatsApp, PDF e planilha, sem histórico organizado de dieta, medidas e evolução.",
@@ -13,6 +16,9 @@ window.SISTEMAS = [
   },
   {
     "nome": "ESS Logistics Control",
+    "pagina": "logistica",
+    "depois": "Sistema de gestão logística que gera os relatórios sozinho e avisa a equipe no horário certo.",
+    "recursos": ["Painel das filiais", "Status de pedidos", "Devoluções", "Conferência de despesas", "Relatórios em PDF e Excel", "Avisos pelo WhatsApp"],
     "titulo": "Controle Logístico",
     "segmento": "Logística e distribuição",
     "problema": "Rotina de centro de distribuição controlada em planilhas e mensagens soltas: status de pedidos, devoluções e despesas sem visão única, e relatórios montados à mão todo dia.",
@@ -23,6 +29,9 @@ window.SISTEMAS = [
   },
   {
     "nome": "Cabinetry Management",
+    "pagina": "marcenaria",
+    "depois": "Sistema para marcenaria, do pedido ao despacho.",
+    "recursos": ["Pedidos e etiquetas", "Acompanhamento da produção", "Almoxarifado", "Despacho", "Painel de gestão"],
     "titulo": "Gestão de Marcenaria",
     "segmento": "Marcenaria",
     "problema": "Marcenaria controlando pedidos, produção e estoque em papel, sem saber em que etapa está cada móvel.",
@@ -33,6 +42,9 @@ window.SISTEMAS = [
   },
   {
     "nome": "Nexus",
+    "pagina": "assistente-ia",
+    "depois": "Assistente com inteligência artificial que conversa pelo Telegram.",
+    "recursos": ["Aciona automações", "Publica nas redes sociais após aprovação", "Consulta os outros sistemas da empresa"],
     "titulo": "Assistente com Inteligência Artificial",
     "segmento": "Automação",
     "problema": "Tarefas repetitivas tomando o dia: responder mensagens, postar nas redes, buscar informação em vários sistemas.",

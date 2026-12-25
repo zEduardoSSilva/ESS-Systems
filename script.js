@@ -143,6 +143,11 @@ form.addEventListener("submit", (e) => {
     link: d.get("link").trim(),
     imagem: d.get("imagem").trim(),
   };
+  if (sistemas.some((s) => pecas.pagina(s) === pecas.pagina(novo))) {
+    dialog.close();
+    status.textContent = `Já existe um sistema com o nome ${novo.nome}. Use outro nome.`;
+    return;
+  }
   sistemas.push(novo);
   dialog.close();
   renderSistemas();

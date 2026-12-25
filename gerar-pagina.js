@@ -1,23 +1,99 @@
-// Escreve os sistemas do sistemas.js dentro do index.html, para o Google e
-// outros robôs lerem a lista sem JavaScript. Roda sozinho no Dockerfile.
+// Monta o site publicado a partir do sistemas.js e do site.js. Roda sozinho no Dockerfile.
+//   index.html         com os sistemas já escritos, para o Google ler sem JavaScript
+//   sistemas/*.html    uma página para cada sistema (modelo em sistema.html)
+//   sitemap.xml e robots.txt
 // Uso: node gerar-pagina.js <pasta de saída>
 const fs = require("node:fs");
 const path = require("node:path");
 
 globalThis.window = globalThis;
+require("./site.js");
 require("./sistemas.js");
 require("./cartao.js");
+const { texto, endereco, titulo, etiquetas, tecnologias, pagina, whatsapp } = pecas;
 
-const MARCA = '<div class="systems" id="lista-sistemas"></div>';
 const saida = process.argv[2];
 if (!saida) throw new Error("Informe a pasta de saída.");
-if (!Array.isArray(window.SISTEMAS)) throw new Error("O sistemas.js não tem uma lista de sistemas.");
+const sistemas = window.SISTEMAS;
+if (!Array.isArray(sistemas)) throw new Error("O sistemas.js não tem uma lista de sistemas.");
+const base = SITE.endereco.replace(/\/+$/, "");
+if (!/^https:\/\/[^/]+$/.test(base)) throw new Error("O endereço no site.js precisa ser como https://exemplo.com.br");
 
-const pagina = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
-if (!pagina.includes(MARCA)) throw new Error("Não achei a lista de sistemas no index.html.");
+const nomes = sistemas.map(pagina);
+nomes.forEach((n, i) => {
+  if (!n) throw new Error(`O sistema ${i + 1} está sem nome.`);
+  if (nomes.indexOf(n) !== i) throw new Error(`Dois sistemas usam a mesma página: ${n}.`);
+});
 
-const cards = window.SISTEMAS.map(cartaoSistema).join("\n");
-fs.mkdirSync(saida, { recursive: true });
-// Função no replace: um "$" no texto de um sistema não vira comando.
-fs.writeFileSync(path.join(saida, "index.html"),
-  pagina.replace(MARCA, () => MARCA.replace("></div>", `>\n${cards}\n</div>`)));
+const ler = (arquivo) => fs.readFileSync(path.join(__dirname, arquivo), "utf8");
+function gravar(arquivo, conteudo) {
+  const destino = path.join(saida, arquivo);
+  fs.mkdirSync(path.dirname(destino), { recursive: true });
+  fs.writeFileSync(destino, conteudo);
+}
+// Troca {{campo}} pelo valor. Um campo sem valor definido para a montagem.
+const preencher = (modelo, campos) => modelo.replace(/\{\{(\w+)\}\}/g, (_, c) => {
+  if (!(c in campos)) throw new Error(`Falta o campo ${c}.`);
+  return campos[c];
+});
+// "<" escapado: um texto não consegue fechar a tag script.
+const dados = (o) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...o }).replace(/</g, "\\u003c")}</script>`;
+const fixo = (link) => link ? `<a class="zap" href="${texto(link)}" target="_blank" rel="noopener">Chamar no WhatsApp</a>` : "";
+
+/* Página inicial */
+const MARCA = '<div class="systems" id="lista-sistemas"></div>';
+const inicial = ler("index.html");
+if (!inicial.includes(MARCA)) throw new Error("Não achei a lista de sistemas no index.html.");
+gravar("index.html", preencher(inicial, {
+  endereco: base,
+  dados: dados({
+    "@type": "Organization", name: "ESS Systems", url: `${base}/`, logo: `${base}/assets/capa.png`,
+    description: "Sistemas sob medida para empresas.",
+  }),
+  fixo: fixo(linkWhatsApp("Oi, Eduardo! Vi o site da ESS Systems e quero conversar sobre um projeto.")),
+}).replace(MARCA, () => MARCA.replace("></div>", `>\n${sistemas.map(cartaoSistema).join("\n")}\n</div>`)));
+
+/* Uma página para cada sistema */
+const modelo = ler("sistema.html");
+const secao = (nome, conteudo) => `<section class="section"><div class="wrap"><h2>${nome}</h2>${conteudo}</div></section>`;
+const imagemDaPagina = (url) => /^https?:/i.test(url) ? url : `../${url.replace(/^\/+/, "")}`;
+
+sistemas.forEach((s, i) => {
+  const url = `${base}/sistemas/${nomes[i]}.html`;
+  const link = endereco(s.link);
+  const zap = whatsapp(s);
+  const contato = zap || "../index.html#contato";
+  const externo = zap ? ' target="_blank" rel="noopener"' : "";
+  // Telas: o campo "telas" aceita [{ "imagem": "...", "legenda": "..." }]; sem ele, usa o print do card.
+  const telas = (s.telas || [{ imagem: s.imagem, legenda: "" }])
+    .map((t) => ({ ...t, imagem: endereco(t.imagem, { local: true }) })).filter((t) => t.imagem);
+
+  gravar(`sistemas/${nomes[i]}.html`, preencher(modelo, {
+    titulo: texto(titulo(s)), solucao: texto(s.solucao), problema: texto(s.problema),
+    depois: texto(s.depois || s.solucao), url, endereco: base, tecnologias: tecnologias(s),
+    etiquetas: etiquetas(s) ? `<p class="system__kind">${etiquetas(s)}</p>` : "",
+    nome: titulo(s) !== s.nome ? `<p class="hero__lead">${texto(s.nome)}</p>` : "",
+    acoes: `<a class="btn btn--primary" href="${texto(contato)}"${externo}>${link ? "Quero um sistema assim" : "Pedir demonstração"}</a>`
+      + (link ? `<a class="btn btn--ghost" href="${texto(link)}" target="_blank" rel="noopener">Acessar o sistema</a>` : ""),
+    recursos: s.recursos?.length ? `<ul class="checks">${s.recursos.map((r) => `<li>${texto(r)}</li>`).join("")}</ul>` : "",
+    telas: telas.length ? secao("Telas", `<div class="screens">${telas.map((t) =>
+      `<figure><img src="${texto(imagemDaPagina(t.imagem))}" alt="${texto(t.legenda || `Tela do ${titulo(s)}`)}" loading="lazy">${t.legenda ? `<figcaption>${texto(t.legenda)}</figcaption>` : ""}</figure>`).join("")}</div>`) : "",
+    resultado: s.resultado ? secao("Resultado", `<p class="hero__lead">${texto(s.resultado)}</p>`) : "",
+    outros: sistemas.map((o, j) => j === i ? "" : `<li><a href="${nomes[j]}.html">${texto(titulo(o))}</a></li>`).join(""),
+    contato: texto(contato), contatoExterno: externo, fixo: fixo(zap), ano: new Date().getFullYear(),
+    dados: dados({
+      "@type": "SoftwareApplication", name: titulo(s), alternateName: s.nome, url, description: s.solucao,
+      applicationCategory: "BusinessApplication", operatingSystem: "Web",
+      creator: { "@type": "Organization", name: "ESS Systems", url: `${base}/` },
+    }),
+  }));
+});
+
+/* Para o Google */
+const paginas = [`${base}/`, ...nomes.map((n) => `${base}/sistemas/${n}.html`)];
+gravar("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${paginas.map((p) => `  <url><loc>${p}</loc></url>`).join("\n")}
+</urlset>
+`);
+gravar("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);

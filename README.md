@@ -7,8 +7,8 @@ Site estático (HTML, CSS e JavaScript puro), publicado num container nginx na V
 ## Publicar
 
 O `Dockerfile` monta o site em dois passos: o `gerar-pagina.js` escreve os sistemas do
-`sistemas.js` dentro do `index.html` (para o Google ler a lista sem JavaScript), e o nginx
-serve os arquivos com compressão, proteções do navegador e a página `404.html`.
+`sistemas.js` na página inicial, cria uma página para cada um em `sistemas/` e os arquivos
+`sitemap.xml` e `robots.txt`, e o nginx serve os arquivos com compressão, proteções do navegador e a página `404.html`.
 
 Se o `sistemas.js` tiver um erro, a montagem para e o site que está no ar continua como estava.
 
@@ -25,6 +25,15 @@ Se o `sistemas.js` tiver um erro, a montagem para e o site que está no ar conti
 Sem token, o botão salvar baixa o `sistemas.js` atualizado para você subir no repositório.
 Também dá para editar o `sistemas.js` à mão. O desenho do card fica no `cartao.js`.
 
+Campos opcionais de cada sistema, só no arquivo: `pagina` (nome do endereço), `situacao`,
+`depois` e `recursos` (textos da página do sistema), `telas` (lista com `imagem` e `legenda`)
+e `resultado`. A parte sem conteúdo não aparece.
+
+## Endereço do site e WhatsApp
+
+Ficam no `site.js`. Com um número real, aparecem o botão fixo, o pedido de orçamento e a
+mensagem pronta de cada sistema. Sem número, essas partes ficam fora do site.
+
 ## Editar o resto do conteúdo
 
 Em `index.html`, os trechos a trocar estão marcados com `⚠ PREENCHER`:
@@ -35,6 +44,6 @@ Em `index.html`, os trechos a trocar estão marcados com `⚠ PREENCHER`:
 
 ## Ver localmente
 
-Abra `index.html` no navegador, ou rode `python3 -m http.server` e acesse `http://localhost:8000`.
+Rode `node gerar-pagina.js previa && cp -r *.js *.css 404.html assets previa/` e abra `previa/index.html`.
 Para ver igual ao publicado, com a página de erro e as proteções, use
 `docker build -t ess . && docker run --rm -p 8080:80 ess` e acesse `http://localhost:8080`.
