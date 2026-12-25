@@ -41,6 +41,14 @@ window.SISTEMAS = [
     "solucao": "Sistema para marcenaria com pedidos e etiquetas, acompanhamento da produção, almoxarifado, despacho e painel de gestão.",
     "tecnologias": ["React", "FastAPI", "PostgreSQL", "Docker"],
     "link": "",
+    "telas": [
+      { "imagem": "assets/telas/marcenaria-painel.webp", "largura": 2160, "altura": 1350, "legenda": "Painel: pedidos atrasados, produção de cada dia e tempo de cada etapa." },
+      { "imagem": "assets/telas/marcenaria-pedidos.webp", "largura": 2160, "altura": 1020, "legenda": "Pedidos: a situação, as peças prontas e o prazo de cada um." },
+      { "imagem": "assets/telas/marcenaria-pedido.webp", "largura": 2160, "altura": 1350, "legenda": "Um pedido por dentro: em que etapa está cada peça." },
+      { "imagem": "assets/telas/marcenaria-celular.webp", "largura": 975, "altura": 1850, "menor": true, "legenda": "No celular: quem está na produção lê a etiqueta e marca a etapa." },
+      { "imagem": "assets/telas/marcenaria-etiqueta.webp", "largura": 1134, "altura": 567, "menor": true, "legenda": "A etiqueta colada em cada peça." }
+    ],
+    "telasNota": "Telas do sistema com dados inventados.",
     "imagem": ""
   },
   {

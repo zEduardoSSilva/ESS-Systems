@@ -81,7 +81,7 @@ sistemas.forEach((s, i) => {
   const zap = whatsapp(s);
   const contato = zap || "../index.html#contato";
   const externo = zap ? ' target="_blank" rel="noopener"' : "";
-  // Telas: o campo "telas" aceita [{ "imagem": "...", "legenda": "..." }]; sem ele, usa o print do card.
+  // Telas: o campo "telas" aceita [{ "imagem", "legenda", "largura", "altura", "menor" }]; sem ele, usa o print do card.
   const telas = (s.telas || [{ imagem: s.imagem, legenda: "" }])
     .map((t) => ({ ...t, imagem: endereco(t.imagem, { local: true }) })).filter((t) => t.imagem);
 
@@ -94,8 +94,8 @@ sistemas.forEach((s, i) => {
     acoes: `<a class="btn btn--primary" href="${texto(contato)}"${externo}>${link ? "Quero um sistema assim" : "Pedir demonstração"}</a>`
       + (link ? `<a class="btn btn--ghost" href="${texto(link)}" target="_blank" rel="noopener">Acessar o sistema</a>` : ""),
     recursos: s.recursos?.length ? `<ul class="checks">${s.recursos.map((r) => `<li>${texto(r)}</li>`).join("")}</ul>` : "",
-    telas: telas.length ? secao("Telas", `<div class="screens">${telas.map((t) =>
-      `<figure><img src="${texto(imagemDaPagina(t.imagem))}" alt="${texto(t.legenda || `Tela do ${titulo(s)}`)}" loading="lazy">${t.legenda ? `<figcaption>${texto(t.legenda)}</figcaption>` : ""}</figure>`).join("")}</div>`) : "",
+    telas: telas.length ? secao("Telas", `${s.telasNota ? `<p>${texto(s.telasNota)}</p>` : ""}<div class="screens">${telas.map((t) =>
+      `<figure${t.menor ? ' class="screens__half"' : ""}><a href="${texto(imagemDaPagina(t.imagem))}" target="_blank" rel="noopener"><img src="${texto(imagemDaPagina(t.imagem))}" alt="${texto(`${t.legenda || `Tela do ${titulo(s)}.`} Abre maior.`)}"${t.largura && t.altura ? ` width="${+t.largura}" height="${+t.altura}"` : ""} loading="lazy"></a>${t.legenda ? `<figcaption>${texto(t.legenda)}</figcaption>` : ""}</figure>`).join("")}</div>`) : "",
     resultado: s.resultado ? secao("Resultado", `<p class="hero__lead">${texto(s.resultado)}</p>`) : "",
     outros: sistemas.map((o, j) => j === i ? "" : `<li><a href="${nomes[j]}.html">${texto(titulo(o))}</a></li>`).join(""),
     contato: texto(contato), contatoExterno: externo, fixo: fixo(zap), ano: new Date().getFullYear(),
