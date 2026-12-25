@@ -135,6 +135,8 @@ form.addEventListener("submit", (e) => {
   const d = new FormData(form);
   const novo = {
     nome: d.get("nome").trim(),
+    titulo: d.get("titulo").trim(),
+    segmento: d.get("segmento").trim(),
     problema: d.get("problema").trim(),
     solucao: d.get("solucao").trim(),
     tecnologias: d.get("tecnologias").split(",").map((t) => t.trim()).filter(Boolean),

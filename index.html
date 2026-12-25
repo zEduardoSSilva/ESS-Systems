@@ -31,6 +31,7 @@
       </a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
       <nav id="menu" class="nav" aria-label="Principal">
+        <a href="#servicos">Serviços</a>
         <a href="#sistemas">Sistemas</a>
         <a href="#como-trabalho">Como trabalho</a>
         <a href="#sobre">Sobre</a>
@@ -44,8 +45,8 @@
     <section id="inicio" class="hero">
       <div class="wrap hero__grid">
         <div class="hero__text">
-          <h1 class="hero__title">ESS<br>Systems</h1>
-          <p class="hero__lead">Sistemas sob medida para o jeito que a sua empresa já trabalha. Menos planilha solta, menos retrabalho, mais tempo para vender.</p>
+          <h1 class="hero__title">Sistemas sob medida para tirar sua empresa da planilha</h1>
+          <p class="hero__lead">Feitos para o jeito que a sua empresa já trabalha, com menos retrabalho e mais tempo para vender.</p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="#contato">Conversar sobre um projeto</a>
             <a class="btn btn--ghost" href="#sistemas">Ver sistemas</a>
@@ -66,6 +67,21 @@
           </ol>
           <p class="flow__foot">Tudo isso sem ninguém digitar nada duas vezes.</p>
         </figure>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="section section--tint">
+      <div class="wrap">
+        <header class="section__head">
+          <h2>O que eu posso fazer pela sua empresa</h2>
+        </header>
+        <dl class="services">
+          <div><dt>Sistemas web</dt><dd>Pedidos, produção, estoque e atendimento num lugar só, no lugar do papel e da planilha.</dd></div>
+          <div><dt>Automações</dt><dd>Relatórios em PDF e Excel e tarefas repetitivas que passam a rodar sozinhos.</dd></div>
+          <div><dt>Painéis de gestão</dt><dd>O andamento da operação numa tela, sem montar relatório à mão todo dia.</dd></div>
+          <div><dt>WhatsApp e Telegram</dt><dd>Avisos para a equipe no horário certo e assistente com inteligência artificial.</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -102,10 +118,10 @@
           <h2>Como funciona um projeto</h2>
         </header>
         <ol class="steps">
-          <li><h3>Conversa</h3><p>Entendo o processo atual, onde ele trava e o que precisa mudar.</p></li>
-          <li><h3>Protótipo</h3><p>Você vê as telas principais funcionando antes do sistema completo.</p></li>
-          <li><h3>Entrega</h3><p>Sistema no ar, dados migrados e equipe treinada para usar.</p></li>
-          <li><h3>Suporte</h3><p>Ajustes, melhorias e acompanhamento depois da entrega.</p></li>
+          <li><h3>Conversa</h3><p>Entendo o processo atual e onde ele trava.</p><p class="steps__get"><span>Você recebe</span>Clareza sobre o que precisa mudar.</p></li>
+          <li><h3>Protótipo</h3><p>Mostro como vai ficar antes de construir o resto.</p><p class="steps__get"><span>Você recebe</span>As telas principais funcionando, para você ver e opinar.</p></li>
+          <li><h3>Entrega</h3><p>Coloco o sistema no ar com os seus dados.</p><p class="steps__get"><span>Você recebe</span>Sistema pronto, dados migrados e equipe treinada para usar.</p></li>
+          <li><h3>Suporte</h3><p>Continuo acompanhando depois da entrega.</p><p class="steps__get"><span>Você recebe</span>Ajustes e melhorias no sistema em uso.</p></li>
         </ol>
       </div>
     </section>
@@ -147,6 +163,8 @@
     <form method="dialog" id="form-sistema" class="admin-form">
       <h2 id="dialog-titulo">Adicionar sistema</h2>
       <label>Nome do sistema<input name="nome" required maxlength="80"></label>
+      <label>Título em português <small>(opcional: aparece no lugar do nome)</small><input name="titulo" maxlength="80"></label>
+      <label>Segmento <small>(opcional, como Marcenaria)</small><input name="segmento" maxlength="40"></label>
       <label>Link do sistema<input name="link" type="url" required placeholder="https://"></label>
       <label>O problema que resolve<textarea name="problema" rows="2" required></textarea></label>
       <label>A solução<textarea name="solucao" rows="3" required></textarea></label>
