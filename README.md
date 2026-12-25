@@ -22,9 +22,15 @@ Campos opcionais de cada sistema, só no arquivo: `pagina` (nome do endereço), 
 `depois` e `recursos` (textos da página do sistema), `telas` (lista com `imagem` e `legenda`)
 e `resultado`. A parte sem conteúdo não aparece.
 
-## Endereço do site e WhatsApp
+## Divulgar um sistema
 
-Ficam no `site.js`. Com um número real, aparecem o botão fixo, o pedido de orçamento e a
+Cada sistema tem um endereço curto (`/marcenaria`, `/logistica`, `/nutricionistas`, `/assistente-ia`)
+e uma imagem própria para quando o endereço é enviado no WhatsApp ou nas redes: `assets/capas/<pagina>.png`,
+1200 x 630. Sem ela, vale a `assets/capa.png`. A frase da imagem e do topo da página é o campo `chamada`.
+
+## Endereço do site e contatos
+
+Ficam no `site.js`: WhatsApp, e-mail, LinkedIn e GitHub. O que estiver vazio não aparece. Com um número real, aparecem o botão fixo, o pedido de orçamento e a
 mensagem pronta de cada sistema. Sem número, essas partes ficam fora do site.
 
 ## Editar o resto do conteúdo
@@ -32,7 +38,6 @@ mensagem pronta de cada sistema. Sem número, essas partes ficam fora do site.
 Em `index.html`, os trechos a trocar estão marcados com `⚠ PREENCHER`:
 
 - **Sobre**: texto e foto (troque o bloco `about__photo` por um `<img>`).
-- **Contato**: e-mail, WhatsApp e LinkedIn.
 - **Desenhos**: a planta e as estações saem do `planta.js`.
 - **Prints**: salve imagens em `assets/prints/` e informe o caminho no campo "Print" do sistema.
 

@@ -4,7 +4,11 @@ window.SITE = {
   "endereco": "https://systems-ess.duckdns.org",
   // WhatsApp com 55 e DDD, só números. Vazio ou de exemplo: o botão fixo e o
   // pedido de orçamento ficam fora do site.
-  "whatsapp": ""
+  "whatsapp": "",
+  // Os contatos abaixo aparecem na seção Contato. O que estiver vazio não aparece.
+  "email": "",
+  "linkedin": "",
+  "github": "https://github.com/zEduardoSSilva"
 };
 
 // Link do WhatsApp com a mensagem pronta, ou "" enquanto não houver número real.

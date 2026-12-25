@@ -9,10 +9,13 @@
   <meta name="description" content="{{solucao}}">
   <link rel="canonical" href="{{url}}">
   <meta property="og:title" content="{{titulo}} | ESS Systems">
-  <meta property="og:description" content="{{solucao}}">
+  <meta property="og:description" content="{{chamada}}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{url}}">
-  <meta property="og:image" content="{{endereco}}/assets/capa.png">
+  <meta property="og:image" content="{{endereco}}/{{capa}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{titulo}}: {{chamada}}">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -38,8 +41,9 @@
       <div class="wrap">
         {{etiquetas}}
         <h1 class="hero__title">{{titulo}}</h1>
-        {{nome}}
+        <p class="hero__lead">{{chamada}}</p>
         <div class="hero__actions">{{acoes}}</div>
+        {{nome}}
         {{desenho}}
       </div>
     </section>

@@ -33,7 +33,7 @@
       : `<a class="system__link" href="${zap ? texto(zap) : "#contato"}"${zap ? ' target="_blank" rel="noopener"' : ""} aria-label="Pedir demonstração: ${texto(titulo(s))}">Pedir demonstração</a>`;
     return `<article class="system${s.desenho || imagem ? "" : " system--plain"}" id="s-${pagina(s)}">
 ${imagem
-    ? `<img class="system__shot" src="${texto(imagem)}" alt="Tela do sistema ${texto(titulo(s))}" loading="lazy">`
+    ? `<figure class="system__shot"><img src="${texto(imagem)}" alt="Tela do ${texto(titulo(s))}" loading="lazy">${s.telasNota ? `<figcaption>${texto(s.telasNota)}</figcaption>` : ""}</figure>`
     : s.desenho ? `<img class="system__draw" src="assets/planta/${texto(s.desenho)}.svg" alt="" loading="lazy" width="660" height="740">` : ""}
 <div class="system__body">
 ${etiquetas(s) ? `<p class="system__kind">${etiquetas(s)}</p>\n` : ""}<h3>${texto(titulo(s))}</h3>
