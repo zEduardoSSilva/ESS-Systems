@@ -44,6 +44,8 @@ function el(tag, attrs = {}, children = []) {
 }
 
 function safeUrl(url) {
+  // Endereço vazio viraria o endereço da própria página.
+  if (!url || !url.trim()) return null;
   try {
     const u = new URL(url, location.href);
     return ["http:", "https:"].includes(u.protocol) ? u.href : null;
@@ -64,7 +66,10 @@ function renderSistemas() {
       el("p", { class: "system__problem" }, [el("span", { text: "O problema" }), document.createTextNode(s.problema || "")]),
       el("p", { class: "system__solution" }, [el("span", { text: "A solução" }), document.createTextNode(s.solucao || "")]),
       tags,
-      link ? el("a", { class: "system__link", href: link, target: "_blank", rel: "noopener", text: "Acessar o sistema" }) : null,
+      // Sem endereço público, o botão leva ao contato em vez de abrir um link.
+      link
+        ? el("a", { class: "system__link", href: link, target: "_blank", rel: "noopener", text: "Acessar o sistema" })
+        : el("a", { class: "system__link", href: "#contato", "aria-label": `Pedir demonstração do ${s.nome}`, text: "Pedir demonstração" }),
     ]);
 
     if (isAdmin()) {
