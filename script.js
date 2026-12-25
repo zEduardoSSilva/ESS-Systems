@@ -15,16 +15,9 @@ nav.addEventListener("click", (e) => {
   }
 });
 
-// Painel do hero: os passos do pedido se completam um a um, uma única vez
-const steps = document.querySelectorAll(".flow__steps li");
-if (document.documentElement.classList.contains("js")) {
-  steps.forEach((li, i) => {
-    setTimeout(() => li.classList.add("is-done"), 500 + i * 700);
-  });
-}
-
 /* ------------------------------------------------------------------
-   Sistemas: lidos de sistemas.js e desenhados na página
+   Sistemas: o site publicado já traz os cards escritos no index.html.
+   Aqui eles são redesenhados quando a lista muda no modo de edição.
    ------------------------------------------------------------------ */
 const GITHUB = { owner: "zEduardoSSilva", repo: "ESS-Systems", branch: "main", path: "sistemas.js" };
 const TOKEN_KEY = "ess-github-token";
@@ -43,48 +36,13 @@ function el(tag, attrs = {}, children = []) {
   return node;
 }
 
-function safeUrl(url) {
-  // Endereço vazio viraria o endereço da própria página.
-  if (!url || !url.trim()) return null;
-  try {
-    const u = new URL(url, location.href);
-    return ["http:", "https:"].includes(u.protocol) ? u.href : null;
-  } catch {
-    return null;
-  }
-}
-
 function renderSistemas() {
-  lista.replaceChildren();
-  sistemas.forEach((s, i) => {
-    const link = safeUrl(s.link);
-    const tags = el("ul", { class: "tags", "aria-label": "Tecnologias" },
-      (s.tecnologias || []).map((t) => el("li", { text: t })));
-
-    const body = el("div", { class: "system__body" }, [
-      el("h3", { text: s.nome }),
-      el("p", { class: "system__problem" }, [el("span", { text: "O problema" }), document.createTextNode(s.problema || "")]),
-      el("p", { class: "system__solution" }, [el("span", { text: "A solução" }), document.createTextNode(s.solucao || "")]),
-      tags,
-      // Sem endereço público, o botão leva ao contato em vez de abrir um link.
-      link
-        ? el("a", { class: "system__link", href: link, target: "_blank", rel: "noopener", text: "Acessar o sistema" })
-        : el("a", { class: "system__link", href: "#contato", "aria-label": `Pedir demonstração do ${s.nome}`, text: "Pedir demonstração" }),
-    ]);
-
-    if (isAdmin()) {
-      const rm = el("button", { type: "button", class: "system__remove", text: "Remover" });
-      rm.addEventListener("click", () => removerSistema(i));
-      body.append(rm);
-    }
-
-    const img = s.imagem && safeUrl(s.imagem);
-    const shot = img
-      ? el("img", { class: "system__shot", src: img, alt: `Tela do sistema ${s.nome}`, loading: "lazy" })
-      : el("div", { class: "system__shot system__shot--empty", role: "img", "aria-label": "Espaço reservado para print do sistema" },
-          [el("span", { text: "Print em breve" })]);
-
-    lista.append(el("article", { class: "system" }, [body, shot]));
+  lista.innerHTML = sistemas.map(cartaoSistema).join("\n");
+  if (!isAdmin()) return;
+  lista.querySelectorAll(".system__body").forEach((body, i) => {
+    const rm = el("button", { type: "button", class: "system__remove", text: "Remover" });
+    rm.addEventListener("click", () => removerSistema(i));
+    body.append(rm);
   });
 }
 
@@ -157,8 +115,12 @@ function removerSistema(i) {
   publicar(`Remove o sistema ${nome} do portal`);
 }
 
+// Redesenha só ao entrar ou sair do modo de edição: trocar de seção não mexe na lista.
+let modoDesenhado = lista.children.length ? false : null;
 function iniciarAdmin() {
   adminBar.hidden = !isAdmin();
+  if (isAdmin() === modoDesenhado) return;
+  modoDesenhado = isAdmin();
   renderSistemas();
 }
 

@@ -16,11 +16,9 @@
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fontes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fontes/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -81,7 +79,8 @@
 
         <!--
           Os sistemas vêm do arquivo sistemas.js. Para adicionar pelo próprio site,
-          abra o site com #admin no final do endereço (ex.: .../ESS-Systems/#admin).
+          abra o site com #admin no final do endereço. Na publicação, o gerar-pagina.js
+          escreve os cards aqui dentro: mantenha a div da lista como está.
         -->
         <div class="admin-bar" id="admin-bar" hidden>
           <button type="button" class="btn btn--primary" id="btn-adicionar">Adicionar sistema</button>
@@ -168,6 +167,7 @@
   </footer>
 
   <script src="sistemas.js" defer></script>
+  <script src="cartao.js" defer></script>
   <script src="script.js" defer></script>
 </body>
 </html>

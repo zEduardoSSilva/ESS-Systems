@@ -1,3 +1,13 @@
+/* Fontes hospedadas no próprio site (licença OFL em assets/fontes) */
+@font-face {
+  font-family: "Bricolage Grotesque"; font-weight: 200 800; font-display: swap;
+  src: url("assets/fontes/bricolage-grotesque.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Sans 3"; font-weight: 200 900; font-display: swap;
+  src: url("assets/fontes/source-sans-3.woff2") format("woff2");
+}
+
 /* ESS Systems — tokens */
 :root {
   --bg: #eef1f4;
@@ -10,6 +20,7 @@
   --signal-ink: #3a2b00;
   --tint: #e2e7ee;
   --ok: #1f8a5b;
+  --focus: var(--ink);
 
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
@@ -81,7 +92,7 @@ h3 { font-size: var(--step-1); font-weight: 700; }
 p { margin: 0 0 1em; max-width: 64ch; }
 
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
 
@@ -194,13 +205,18 @@ a { color: inherit; }
   color: var(--muted); font-size: var(--step--1);
 }
 
-/* Sequenced reveal, only when JS is on and motion is allowed */
-.js .flow__steps li { opacity: 0.35; transition: opacity 0.4s ease; }
-.js .flow__steps li .flow__tick { background: transparent; border-color: var(--line); transition: background 0.3s, border-color 0.3s; }
-.js .flow__steps li .flow__tick::after { opacity: 0; transition: opacity 0.3s; }
-.js .flow__steps li.is-done { opacity: 1; }
-.js .flow__steps li.is-done .flow__tick { background: var(--ok); border-color: var(--ok); }
-.js .flow__steps li.is-done .flow__tick::after { opacity: 1; }
+/* Os passos do pedido se completam um a um, uma única vez */
+@media (prefers-reduced-motion: no-preference) {
+  .flow__steps li { --espera: 0.5s; animation: passo 0.4s var(--espera) both; }
+  .flow__steps li:nth-child(2) { --espera: 1.2s; }
+  .flow__steps li:nth-child(3) { --espera: 1.9s; }
+  .flow__steps li:nth-child(4) { --espera: 2.6s; }
+  .flow__tick { animation: marca 0.3s var(--espera) both; }
+  .flow__tick::after { animation: visto 0.3s var(--espera) both; }
+}
+@keyframes passo { from { opacity: 0.35; } }
+@keyframes marca { from { background: transparent; border-color: var(--line); } }
+@keyframes visto { from { opacity: 0; } }
 
 /* Sections */
 .section { padding: clamp(64px, 9vw, 112px) 0; }
@@ -269,7 +285,7 @@ a { color: inherit; }
 .about__photo img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 
 /* Contact */
-.section--ink { background: #14213d; color: #d9e1ec; }
+.section--ink { background: #14213d; color: #d9e1ec; --focus: var(--signal); }
 .section--ink h2 { color: #ffffff; }
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
 .contact__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #2f3e5e; }
@@ -312,9 +328,6 @@ a { color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .flow__steps li,
-  .js .flow__steps li .flow__tick,
-  .js .flow__steps li .flow__tick::after { transition: none; }
 }
 
 /* Modo de edição (#admin) */
