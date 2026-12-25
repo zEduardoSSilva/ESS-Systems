@@ -32,18 +32,18 @@
     const acao = link
       ? `<a class="system__link" href="${texto(link)}" target="_blank" rel="noopener">Acessar o sistema</a>`
       : `<a class="system__link" href="${zap ? texto(zap) : "#contato"}"${zap ? ' target="_blank" rel="noopener"' : ""} aria-label="Pedir demonstração: ${texto(titulo(s))}">Pedir demonstração</a>`;
-    return `<article class="system">
+    return `<article class="system${s.desenho || imagem ? "" : " system--plain"}" id="s-${pagina(s)}">
+${imagem
+    ? `<img class="system__shot" src="${texto(imagem)}" alt="Tela do sistema ${texto(titulo(s))}" loading="lazy">`
+    : s.desenho ? `<img class="system__draw" src="assets/planta/${texto(s.desenho)}.svg" alt="" loading="lazy" width="660" height="740">` : ""}
 <div class="system__body">
 ${etiquetas(s) ? `<p class="system__kind">${etiquetas(s)}</p>\n` : ""}<h3>${texto(titulo(s))}</h3>
 ${titulo(s) !== s.nome ? `<p class="system__name">${texto(s.nome)}</p>\n` : ""}<p class="system__problem"><span>O problema</span>${texto(s.problema)}</p>
 <p class="system__solution"><span>A solução</span>${texto(s.solucao)}</p>
-<ul class="tags" aria-label="Tecnologias">${tecnologias(s)}</ul>
-<p class="system__actions"><a class="system__link" href="sistemas/${pagina(s)}.html" aria-label="Ver detalhes: ${texto(titulo(s))}">Ver detalhes</a>
+<p class="system__actions"><a class="btn btn--dark" href="sistemas/${pagina(s)}.html" aria-label="Ver detalhes: ${texto(titulo(s))}">Ver detalhes</a>
 ${acao}</p>
+<ul class="tags" aria-label="Tecnologias">${tecnologias(s)}</ul>
 </div>
-${imagem
-    ? `<img class="system__shot" src="${texto(imagem)}" alt="Tela do sistema ${texto(titulo(s))}" loading="lazy">`
-    : `<div class="system__shot system__shot--empty" role="img" aria-label="Espaço reservado para print do sistema"><span>Print em breve</span></div>`}
 </article>`;
   };
 })();

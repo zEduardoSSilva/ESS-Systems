@@ -4,6 +4,7 @@ window.SISTEMAS = [
   {
     "nome": "Nutrivida Health Hub",
     "pagina": "nutricionistas",
+    "desenho": "nutricionistas",
     "depois": "Plataforma com área do nutricionista e área do paciente.",
     "recursos": ["Plano alimentar", "Diário alimentar", "Avaliação e composição corporal", "Prontuário", "Materiais de orientação", "Chat em tempo real"],
     "titulo": "Sistema para Nutricionistas",
@@ -17,6 +18,7 @@ window.SISTEMAS = [
   {
     "nome": "ESS Logistics Control",
     "pagina": "logistica",
+    "desenho": "logistica",
     "depois": "Sistema de gestão logística que gera os relatórios sozinho e avisa a equipe no horário certo.",
     "recursos": ["Painel das filiais", "Status de pedidos", "Devoluções", "Conferência de despesas", "Relatórios em PDF e Excel", "Avisos pelo WhatsApp"],
     "titulo": "Sistema de Logística",
@@ -30,6 +32,7 @@ window.SISTEMAS = [
   {
     "nome": "Cabinetry Management",
     "pagina": "marcenaria",
+    "desenho": "marcenaria",
     "depois": "Tudo num lugar só, do pedido ao despacho.",
     "recursos": ["Pedidos e etiquetas", "Acompanhamento da produção", "Almoxarifado", "Despacho", "Painel de gestão"],
     "titulo": "Sistema para Marcenaria",
@@ -43,6 +46,7 @@ window.SISTEMAS = [
   {
     "nome": "Nexus",
     "pagina": "assistente-ia",
+    "desenho": "assistente",
     "depois": "Assistente com inteligência artificial que conversa pelo Telegram.",
     "recursos": ["Aciona automações", "Publica nas redes sociais após aprovação", "Consulta os outros sistemas da empresa"],
     "titulo": "Assistente Virtual com IA",

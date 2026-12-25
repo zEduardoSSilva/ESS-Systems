@@ -1,7 +1,7 @@
 # Monta as páginas a partir do sistemas.js e do site.js (ver gerar-pagina.js).
 FROM node:22-alpine AS pagina
 WORKDIR /site
-COPY index.html sistema.html site.js sistemas.js cartao.js gerar-pagina.js ./
+COPY index.html sistema.html site.js sistemas.js cartao.js gerar-pagina.js planta.js ./
 RUN node gerar-pagina.js /saida
 
 # Site estático servido pelo nginx (container do portfólio na VPS).

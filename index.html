@@ -17,8 +17,8 @@
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fontes/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fontes/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fontes/tektur.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fontes/saira.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   {{dados}}
 </head>
@@ -54,26 +54,30 @@
             <a class="btn btn--ghost" href="#sistemas">Ver sistemas</a>
           </div>
         </div>
-
-        <!-- Painel: um processo real acontecendo, passo a passo -->
-        <figure class="flow" aria-label="Exemplo de um processo automatizado">
-          <figcaption class="flow__head">
-            <span class="flow__dot" aria-hidden="true"></span>
-            Pedido #1042 em andamento
-          </figcaption>
-          <ol class="flow__steps">
-            <li><span class="flow__tick" aria-hidden="true"></span><div><strong>Pedido recebido</strong><small>Loja online, 14:02</small></div></li>
-            <li><span class="flow__tick" aria-hidden="true"></span><div><strong>Estoque atualizado</strong><small>3 itens reservados</small></div></li>
-            <li><span class="flow__tick" aria-hidden="true"></span><div><strong>Nota fiscal emitida</strong><small>Enviada ao cliente por e-mail</small></div></li>
-            <li><span class="flow__tick" aria-hidden="true"></span><div><strong>Previsão recalculada</strong><small>Reposição sugerida para sexta</small></div></li>
-          </ol>
-          <p class="flow__foot">Tudo isso sem ninguém digitar nada duas vezes.</p>
-        </figure>
+        <!-- Planta: cada estação é um sistema e leva ao card dele -->
+        <nav class="plant" aria-label="Sistemas na planta">
+          {{planta}}
+          <a class="plant__tag plant__tag--logistica" href="#s-logistica">Logística</a>
+          <a class="plant__tag plant__tag--marcenaria" href="#s-marcenaria">Marcenaria</a>
+          <a class="plant__tag plant__tag--nutricionistas" href="#s-nutricionistas">Nutricionistas</a>
+          <a class="plant__tag plant__tag--assistente" href="#s-assistente-ia">Assistente com IA</a>
+        </nav>
       </div>
+      <!-- Um processo passando por quatro etapas, uma única vez -->
+      <figure class="run wrap" aria-label="Exemplo de um processo automatizado">
+        <figcaption class="run__head">Exemplo: o pedido 1042 andando sozinho</figcaption>
+        <ol class="run__steps">
+          <li><strong>Pedido recebido</strong><small>Loja online, 14:02</small></li>
+          <li><strong>Estoque atualizado</strong><small>3 itens reservados</small></li>
+          <li><strong>Nota fiscal emitida</strong><small>Enviada ao cliente por e-mail</small></li>
+          <li><strong>Previsão recalculada</strong><small>Reposição sugerida para sexta</small></li>
+        </ol>
+        <p class="run__foot">Tudo isso sem ninguém digitar nada duas vezes.</p>
+      </figure>
     </section>
 
     <!-- SERVIÇOS -->
-    <section id="servicos" class="section section--tint">
+    <section id="servicos" class="section section--console">
       <div class="wrap">
         <header class="section__head">
           <h2>O que eu posso fazer pela sua empresa</h2>
@@ -88,7 +92,7 @@
     </section>
 
     <!-- SISTEMAS -->
-    <section id="sistemas" class="section">
+    <section id="sistemas" class="section section--light">
       <div class="wrap">
         <header class="section__head">
           <h2>Sistemas que eu desenvolvo</h2>
@@ -114,7 +118,7 @@
     </section>
 
     <!-- COMO TRABALHO (sequência real, por isso numerada) -->
-    <section id="como-trabalho" class="section section--tint">
+    <section id="como-trabalho" class="section">
       <div class="wrap">
         <header class="section__head">
           <h2>Como funciona um projeto</h2>
@@ -129,7 +133,7 @@
     </section>
 
     <!-- SOBRE -->
-    <section id="sobre" class="section">
+    <section id="sobre" class="section section--console">
       <div class="wrap about">
         <div class="about__photo" role="img" aria-label="Espaço reservado para foto">
           <span>ES</span>
@@ -144,7 +148,7 @@
     </section>
 
     <!-- ORÇAMENTO: aparece quando o site.js tiver um WhatsApp real -->
-    <section id="orcamento" class="section section--tint" hidden>
+    <section id="orcamento" class="section section--light" hidden>
       <div class="wrap quote">
         <div>
           <h2>Peça um orçamento em três perguntas</h2>

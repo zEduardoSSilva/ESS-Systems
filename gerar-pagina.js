@@ -10,6 +10,7 @@ globalThis.window = globalThis;
 require("./site.js");
 require("./sistemas.js");
 require("./cartao.js");
+const planta = require("./planta.js");
 const { texto, endereco, titulo, etiquetas, tecnologias, pagina, whatsapp } = pecas;
 
 const saida = process.argv[2];
@@ -46,12 +47,19 @@ const inicial = ler("index.html");
 if (!inicial.includes(MARCA)) throw new Error("Não achei a lista de sistemas no index.html.");
 gravar("index.html", preencher(inicial, {
   endereco: base,
+  planta: planta.planta().svg,
   dados: dados({
     "@type": "Organization", name: "ESS Systems", url: `${base}/`, logo: `${base}/assets/capa.png`,
     description: "Sistemas sob medida para empresas.",
   }),
   fixo: fixo(linkWhatsApp("Oi, Eduardo! Vi o site da ESS Systems e quero conversar sobre um projeto.")),
 }).replace(MARCA, () => MARCA.replace("></div>", `>\n${sistemas.map(cartaoSistema).join("\n")}\n</div>`)));
+
+/* Desenho de cada estação */
+planta.desenhos.forEach((d) => gravar(`assets/planta/${d}.svg`, planta.estacao(d)));
+sistemas.forEach((s) => {
+  if (s.desenho && !planta.desenhos.includes(s.desenho)) throw new Error(`Não existe o desenho ${s.desenho}.`);
+});
 
 /* Uma página para cada sistema */
 const modelo = ler("sistema.html");
@@ -73,6 +81,7 @@ sistemas.forEach((s, i) => {
     depois: texto(s.depois || s.solucao), url, endereco: base, tecnologias: tecnologias(s),
     etiquetas: etiquetas(s) ? `<p class="system__kind">${etiquetas(s)}</p>` : "",
     nome: titulo(s) !== s.nome ? `<p class="hero__lead">${texto(s.nome)}</p>` : "",
+    desenho: s.desenho ? `<img class="detail__draw" src="../assets/planta/${texto(s.desenho)}.svg" alt="">` : "",
     acoes: `<a class="btn btn--primary" href="${texto(contato)}"${externo}>${link ? "Quero um sistema assim" : "Pedir demonstração"}</a>`
       + (link ? `<a class="btn btn--ghost" href="${texto(link)}" target="_blank" rel="noopener">Acessar o sistema</a>` : ""),
     recursos: s.recursos?.length ? `<ul class="checks">${s.recursos.map((r) => `<li>${texto(r)}</li>`).join("")}</ul>` : "",
