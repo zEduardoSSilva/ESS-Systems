@@ -50,7 +50,7 @@ a { color: inherit; text-underline-offset: 0.25em; }
 .brand__mark { width: 28px; height: 28px; fill: var(--claro); }
 .brand__mark rect { rx: 0; }
 .brand__mark rect:nth-child(2) { fill: var(--sinal); }
-.nav { display: flex; align-items: center; gap: 28px; }
+.nav { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 28px); }
 .nav a, .back { color: var(--suave); font-weight: 500; text-decoration: none; }
 .nav a:hover, .back:hover { color: #fff; }
 .nav .nav__cta { color: var(--gelo); border: 2px solid var(--linha); padding: 8px 16px; }
@@ -154,6 +154,12 @@ figure.run { margin-left: auto; margin-right: auto; }
 .steps .steps__get { margin-top: 14px; color: var(--gelo); }
 .steps__get span { display: block; font-weight: 600; }
 
+/* Dúvidas: pergunta de um lado, resposta do outro */
+.faq { margin: 0; display: grid; gap: 4px; }
+.faq div { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 8px clamp(24px, 5vw, 72px); align-items: baseline; background: var(--gelo); padding: clamp(20px, 2.4vw, 30px) clamp(20px, 3vw, 40px); }
+.faq dt { font: 600 clamp(1.25rem, 2vw, 1.6rem)/1.2 var(--modular); text-wrap: balance; }
+.faq dd { margin: 0; font-size: 1.125rem; max-width: 52ch; }
+
 /* Sobre */
 .about { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 .about__photo { aspect-ratio: 1; background: var(--claro); color: var(--tinta); display: grid; place-items: center; font: 700 6rem/1 var(--modular); clip-path: polygon(36px 0, 100% 0, 100% calc(100% - 36px), calc(100% - 36px) 100%, 0 100%, 0 36px); }
@@ -210,7 +216,7 @@ body:has(.zap) .footer { padding-bottom: 92px; }
 
 
 @media (max-width: 960px) {
-  .hero__grid, .system, .quote, .contact, .change, .more { grid-template-columns: minmax(0, 1fr); }
+  .hero__grid, .system, .quote, .contact, .change, .more, .faq div { grid-template-columns: minmax(0, 1fr); }
   .system:nth-child(even) > :first-child:not(:only-child) { order: 0; }
   .system__draw { max-height: 380px; }
   .plant { margin: 0 calc(var(--gutter) * -1); }
