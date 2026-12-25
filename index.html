@@ -101,18 +101,10 @@
         </header>
 
         <!--
-          Os sistemas vêm do arquivo sistemas.js. Para adicionar pelo próprio site,
-          abra o site com #admin no final do endereço. Na publicação, o gerar-pagina.js
-          escreve os cards aqui dentro: mantenha a div da lista como está.
+          Os sistemas vêm do arquivo sistemas.js. Na publicação, o gerar-pagina.js escreve
+          os cards aqui dentro: mantenha a div da lista como está.
         -->
-        <div class="admin-bar" id="admin-bar" hidden>
-          <button type="button" class="btn btn--primary" id="btn-adicionar">Adicionar sistema</button>
-          <button type="button" class="btn btn--ghost" id="btn-token">Configurar acesso ao GitHub</button>
-          <p class="admin-bar__status" id="admin-status" role="status"></p>
-        </div>
-
         <div class="systems" id="lista-sistemas"></div>
-        <noscript><p>Ative o JavaScript para ver a lista de sistemas.</p></noscript>
 
         <p class="systems__note">Não achou o que precisa? A maior parte dos projetos começa com “a gente faz isso numa planilha, mas…”. <a href="#contato">Me conte o seu caso.</a></p>
       </div>
@@ -192,35 +184,16 @@
     </section>
   </main>
 
-  <dialog class="admin-dialog" id="dialog-sistema" aria-labelledby="dialog-titulo">
-    <form method="dialog" id="form-sistema" class="admin-form">
-      <h2 id="dialog-titulo">Adicionar sistema</h2>
-      <label>Nome do sistema<input name="nome" required maxlength="80"></label>
-      <label>Título em português <small>(opcional: aparece no lugar do nome)</small><input name="titulo" maxlength="80"></label>
-      <label>Segmento <small>(opcional, como Marcenaria)</small><input name="segmento" maxlength="40"></label>
-      <label>Link do sistema<input name="link" type="url" required placeholder="https://"></label>
-      <label>O problema que resolve<textarea name="problema" rows="2" required></textarea></label>
-      <label>A solução<textarea name="solucao" rows="3" required></textarea></label>
-      <label>Tecnologias <small>(separadas por vírgula)</small><input name="tecnologias" placeholder="React, Firebase"></label>
-      <label>Print <small>(opcional: caminho como assets/prints/arquivo.png ou URL da imagem)</small><input name="imagem"></label>
-      <div class="admin-form__actions">
-        <button type="button" class="btn btn--ghost" value="cancel" id="btn-cancelar">Cancelar</button>
-        <button type="submit" class="btn btn--primary">Salvar sistema</button>
-      </div>
-    </form>
-  </dialog>
-
   <footer class="footer">
     <div class="wrap footer__inner">
       <span>© <span id="ano">2026</span> ESS Systems</span>
+      <span>Este site não usa cookies nem rastreia suas visitas.</span>
       <a href="#inicio">Voltar ao topo</a>
     </div>
   </footer>
 
   {{fixo}}
   <script src="site.js" defer></script>
-  <script src="sistemas.js" defer></script>
-  <script src="cartao.js" defer></script>
   <script src="script.js" defer></script>
   <script src="orcamento.js" defer></script>
 </body>

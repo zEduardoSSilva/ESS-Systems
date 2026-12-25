@@ -12,18 +12,10 @@ O `Dockerfile` monta o site em dois passos: o `gerar-pagina.js` escreve os siste
 
 Se o `sistemas.js` tiver um erro, a montagem para e o site que está no ar continua como estava.
 
-## Adicionar ou remover sistemas pelo site
+## Adicionar ou remover sistemas
 
-1. Abra o site com `#admin` no final do endereço: `https://systems-ess.duckdns.org/#admin`.
-2. Na primeira vez, clique em **Configurar acesso ao GitHub** e cole um token *fine-grained*
-   (GitHub > Settings > Developer settings > Personal access tokens > Fine-grained tokens),
-   com acesso só ao repositório `ESS-Systems` e permissão **Contents: Read and write**.
-   O token fica salvo apenas no seu navegador.
-3. Clique em **Adicionar sistema**, preencha e salve. O site grava o `sistemas.js` no GitHub
-   e a versão nova aparece para todos em 1 a 2 minutos. Cada card também ganha um botão **Remover**.
-
-Sem token, o botão salvar baixa o `sistemas.js` atualizado para você subir no repositório.
-Também dá para editar o `sistemas.js` à mão. O desenho do card fica no `cartao.js`.
+Edite o `sistemas.js` neste repositório, copiando um dos sistemas como modelo, e salve na `main`.
+A versão nova aparece para todos em 1 a 2 minutos. O desenho do card fica no `cartao.js`.
 
 Campos opcionais de cada sistema, só no arquivo: `pagina` (nome do endereço), `situacao`,
 `desenho` (estação da planta: `logistica`, `marcenaria`, `nutricionistas` ou `assistente`),

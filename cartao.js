@@ -1,5 +1,4 @@
-// Peças de um sistema usadas em dois lugares: pelo gerar-pagina.js, que deixa tudo
-// escrito nas páginas publicadas, e pelo navegador, no modo de edição.
+// Peças de um sistema. O gerar-pagina.js usa na montagem para escrever os cards e as páginas.
 (() => {
   const TROCAS = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   const texto = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => TROCAS[c]);

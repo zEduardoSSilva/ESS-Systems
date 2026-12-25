@@ -30,7 +30,7 @@ nomes.forEach((n, i) => {
 const ler = (arquivo) => fs.readFileSync(path.join(__dirname, arquivo), "utf8");
 // Cada arquivo leva a marca do próprio conteúdo no endereço (styles.css?v=1a2b3c4d). Quando ele muda,
 // o endereço muda junto, e ninguém vê a página nova com o visual antigo guardado no navegador.
-const PROPRIOS = /((?:href|src|content)="(?:https:\/\/[^"/]+\/|\.\.\/|\/)?)(styles\.css|(?:site|sistemas|cartao|script|orcamento)\.js|assets\/(?:favicon\.svg|capa\.png))"/g;
+const PROPRIOS = /((?:href|src|content)="(?:https:\/\/[^"/]+\/|\.\.\/|\/)?)(styles\.css|(?:site|script|orcamento)\.js|assets\/(?:favicon\.svg|capa\.png))"/g;
 const marca = (arquivo) => crypto.createHash("sha256").update(fs.readFileSync(path.join(__dirname, arquivo))).digest("hex").slice(0, 8);
 const comMarca = (html) => html.replace(PROPRIOS, (_, antes, arquivo) => `${antes}${arquivo}?v=${marca(arquivo)}"`);
 

@@ -165,8 +165,7 @@ figure.run { margin-left: auto; margin-right: auto; }
 .quote__form { display: grid; gap: 24px; }
 .quote__form > label, .quote__form legend { font-weight: 600; }
 .quote__form > label { display: grid; gap: 8px; }
-.quote__form input:not([type="radio"]), .quote__form textarea,
-.admin-form input, .admin-form textarea { font: 400 1.0625rem/1.5 var(--texto); color: var(--tinta); width: 100%; background: #f6fbf8; border: 2px solid var(--fundo); border-radius: 0; padding: 12px 14px; }
+.quote__form input:not([type="radio"]), .quote__form textarea { font: 400 1.0625rem/1.5 var(--texto); color: var(--tinta); width: 100%; background: #f6fbf8; border: 2px solid var(--fundo); border-radius: 0; padding: 12px 14px; }
 .quote__form fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 24px; }
 .quote__form legend { padding: 0; margin-bottom: 4px; }
 .quote__form fieldset label { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
@@ -183,7 +182,7 @@ figure.run { margin-left: auto; margin-right: auto; }
 .contact__list span { font-weight: 400; color: var(--suave); }
 
 .footer { background: var(--console); color: var(--suave); padding: 28px 0; }
-.footer__inner { display: flex; justify-content: space-between; gap: 16px; }
+.footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; }
 body:has(.zap) .footer { padding-bottom: 92px; }
 .zap { position: fixed; right: 16px; bottom: 16px; z-index: 40; background: var(--gelo); color: var(--tinta); font-weight: 600; text-decoration: none; padding: 14px 20px; box-shadow: 0 0 0 3px var(--console); }
 .zap:hover { background: #fff; }
@@ -209,18 +208,6 @@ body:has(.zap) .footer { padding-bottom: 92px; }
 .lost { padding-bottom: 48px; }
 .lost__draw { display: block; width: min(100%, 520px); height: auto; margin-top: 16px; }
 
-/* Modo de edição (#admin) */
-.admin-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px; margin-bottom: 32px; background: var(--fundo); color: var(--gelo); }
-.admin-bar[hidden] { display: none; }
-.admin-bar__status { margin: 0; flex-basis: 100%; }
-.admin-bar__status:empty { display: none; }
-.admin-dialog { width: min(600px, calc(100vw - 32px)); border: 0; padding: 28px; color: var(--tinta); background: var(--claro); --focus: var(--tinta); }
-.admin-dialog::backdrop { background: rgb(13 38 33 / 0.7); }
-.admin-form { display: grid; gap: 14px; }
-.admin-form h2 { font-size: 1.7rem; margin: 0; }
-.admin-form label { display: grid; gap: 6px; font-weight: 600; }
-.admin-form small { font-weight: 400; }
-.admin-form__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
 
 @media (max-width: 960px) {
   .hero__grid, .system, .quote, .contact, .change, .more { grid-template-columns: minmax(0, 1fr); }

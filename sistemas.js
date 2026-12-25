@@ -1,5 +1,5 @@
 // Lista de sistemas exibidos no portal.
-// Pode editar à mão ou pelo próprio site (abra o site com #admin no final do endereço).
+// Edite à mão neste repositório. Ao salvar na main, o site é montado de novo.
 window.SISTEMAS = [
   {
     "nome": "Nutrivida Health Hub",
