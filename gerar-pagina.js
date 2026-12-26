@@ -32,7 +32,10 @@ const ler = (arquivo) => fs.readFileSync(path.join(__dirname, arquivo), "utf8");
 // o endereço muda junto, e ninguém vê a página nova com o visual antigo guardado no navegador.
 const PROPRIOS = /((?:href|src|content)="(?:https:\/\/[^"/]+\/|\.\.\/|\/)?)(styles\.css|(?:site|script|orcamento)\.js|assets\/(?:favicon\.svg|capa\.png|capas\/[a-z0-9-]+\.png))"/g;
 const marca = (arquivo) => crypto.createHash("sha256").update(fs.readFileSync(path.join(__dirname, arquivo))).digest("hex").slice(0, 8);
-const comMarca = (html) => html.replace(PROPRIOS, (_, antes, arquivo) => `${antes}${arquivo}?v=${marca(arquivo)}"`);
+const comMarca = (html) => html.replace(PROPRIOS, (_, antes, arquivo) => `${antes}${arquivo}?v=${marca(arquivo)}"`)
+  // Desenhos e telas ficam guardados por um dia no navegador: a marca também vale para eles.
+  .replace(/(src|href)="((?:\.\.\/|\/)?)(assets\/(?:planta|telas)\/[\w-]+\.(?:svg|webp))"/g,
+    (_, atributo, antes, arquivo) => `${atributo}="${antes}${arquivo}?v=${marca(arquivo.includes("/planta/") ? "planta.js" : arquivo)}"`);
 
 function gravar(arquivo, conteudo) {
   if (arquivo.endsWith(".html")) conteudo = comMarca(conteudo);
