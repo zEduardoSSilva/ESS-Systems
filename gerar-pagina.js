@@ -114,6 +114,13 @@ sistemas.forEach((s, i) => {
     acoes: `<a class="btn btn--primary" href="${texto(contato)}"${externo}>${link ? "Quero um sistema assim" : "Pedir demonstração"}</a>`
       + (telas.length ? '<a class="btn btn--ghost" href="#telas">Ver as telas</a>' : "")
       + (link ? `<a class="btn btn--ghost" href="${texto(link)}" target="_blank" rel="noopener">Acessar o sistema</a>` : ""),
+    diaADia: s.diaADia?.length ? secao("No dia a dia", `<ol class="steps">${s.diaADia.map((d) =>
+      `<li><h3>${texto(d.titulo)}</h3><p>${texto(d.texto)}</p></li>`).join("")}</ol>`) : "",
+    // Exemplo de mensagens, sempre com dados inventados: "de" é "cliente" ou "sistema".
+    conversa: s.conversa ? `<section class="section section--console"><div class="wrap talk"><div><h2>${texto(s.conversa.titulo)}</h2><p>Exemplo com dados inventados.</p></div><ul class="talk__list">${s.conversa.mensagens.map((m, k, todas) =>
+      `<li${m.de === "cliente" ? ' class="talk__client"' : ""}>${todas[k - 1]?.de === m.de ? "" : `<span class="talk__who">${m.de === "cliente" ? "Você" : texto(s.nome)}</span>`}${texto(m.texto)}</li>`).join("")}</ul></div></section>` : "",
+    // Sem número: abre o WhatsApp de quem está na página para escolher o contato.
+    enviar: texto(`https://wa.me/?text=${encodeURIComponent(`${titulo(s)}: ${s.chamada || s.depois || s.solucao}\n${base}/${nomes[i]}`)}`),
     recursos: s.recursos?.length ? `<ul class="checks">${s.recursos.map((r) => `<li>${texto(r)}</li>`).join("")}</ul>` : "",
     telas: telas.length ? secao("Telas", `${s.telasNota ? `<p>${texto(s.telasNota)}</p>` : ""}<div class="screens">${telas.map((t) =>
       `<figure${t.menor ? ' class="screens__half"' : ""}><a href="${texto(imagemDaPagina(t.imagem))}" target="_blank" rel="noopener"><img src="${texto(imagemDaPagina(t.imagem))}" alt="${texto(`${t.legenda || `Tela do ${titulo(s)}.`} Abre maior.`)}"${t.largura && t.altura ? ` width="${+t.largura}" height="${+t.altura}"` : ""} loading="lazy"></a>${t.legenda ? `<figcaption>${texto(t.legenda)}</figcaption>` : ""}</figure>`).join("")}</div>`, "telas") : "",

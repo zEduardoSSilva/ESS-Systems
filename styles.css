@@ -212,6 +212,14 @@ body:has(.zap) .footer { padding-bottom: 92px; }
 .screens .screens__half { grid-column: auto; }
 .screens__half a { flex: 1; display: grid; place-items: center; background: var(--console); padding: clamp(20px, 3vw, 40px); }
 .screens__half img { width: auto; max-width: 100%; max-height: 560px; }
+/* Exemplo de conversa */
+.talk { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.talk > div p { color: var(--suave); }
+.talk__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; justify-items: start; }
+.talk__list li { max-width: 88%; padding: 14px 20px; background: var(--fundo); white-space: pre-line; font-size: 1.125rem; }
+.talk__list .talk__client { justify-self: end; background: var(--claro); color: var(--tinta); }
+.talk__who { display: block; font-size: 1rem; font-weight: 600; color: var(--suave); }
+.talk__client .talk__who { color: #35594f; }
 .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 6vw, 80px); }
 .more h2 { font-size: 1.8rem; }
 .more__list { list-style: none; margin: 0; padding: 0; }
@@ -223,7 +231,7 @@ body:has(.zap) .footer { padding-bottom: 92px; }
 
 
 @media (max-width: 960px) {
-  .hero__grid, .system, .quote, .contact, .change, .more, .faq div { grid-template-columns: minmax(0, 1fr); }
+  .hero__grid, .system, .talk, .quote, .contact, .change, .more, .faq div { grid-template-columns: minmax(0, 1fr); }
   .system:nth-child(even) > :first-child:not(:only-child) { order: 0; }
   .system__draw { max-height: 380px; }
   .plant { margin: 0 calc(var(--gutter) * -1); }

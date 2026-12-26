@@ -61,6 +61,8 @@
         </div>
       </div>
     </section>
+    {{diaADia}}
+    {{conversa}}
     {{telas}}
     {{resultado}}
     <section class="section">
@@ -80,7 +82,10 @@
       <div class="wrap">
         <h2>Quer um sistema assim na sua empresa?</h2>
         <p>Conte em poucas linhas o que hoje dá trabalho.</p>
-        <a class="btn btn--signal" href="{{contato}}"{{contatoExterno}}>Falar comigo</a>
+        <div class="hero__actions">
+          <a class="btn btn--signal" href="{{contato}}"{{contatoExterno}}>Falar comigo</a>
+          <a class="btn btn--ghost" href="{{enviar}}" target="_blank" rel="noopener">Enviar esta página pelo WhatsApp</a>
+        </div>
       </div>
     </section>
   </main>

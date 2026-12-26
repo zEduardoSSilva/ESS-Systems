@@ -7,6 +7,12 @@ window.SISTEMAS = [
     "chamada": "Saiba em que etapa está cada móvel, do pedido ao despacho.",
     "desenho": "marcenaria",
     "depois": "Tudo num lugar só, do pedido ao despacho.",
+    "diaADia": [
+      { "titulo": "O pedido entra", "texto": "Cada peça ganha uma etiqueta com o seu código." },
+      { "titulo": "A peça anda", "texto": "Quem está na produção lê a etiqueta no celular e marca a etapa." },
+      { "titulo": "O material acompanha", "texto": "O almoxarifado fica no mesmo lugar que os pedidos." },
+      { "titulo": "O móvel sai", "texto": "O despacho fica marcado, e o painel mostra o que está atrasado." }
+    ],
     "recursos": ["Pedidos e etiquetas", "Acompanhamento da produção", "Almoxarifado", "Despacho", "Painel de gestão"],
     "titulo": "Sistema para Marcenaria",
     "segmento": "Marcenaria",
@@ -30,6 +36,20 @@ window.SISTEMAS = [
     "chamada": "Pedidos, devoluções e despesas numa tela só, com relatórios que saem sozinhos.",
     "desenho": "logistica",
     "depois": "Sistema de gestão logística que gera os relatórios sozinho e avisa a equipe no horário certo.",
+    "diaADia": [
+      { "titulo": "O pedido aparece", "texto": "O painel mostra o status dos pedidos de cada filial." },
+      { "titulo": "A devolução entra", "texto": "Devoluções e despesas ficam no mesmo lugar, fora da planilha." },
+      { "titulo": "O relatório sai", "texto": "Em PDF e Excel, sem ninguém montar à mão." },
+      { "titulo": "A equipe sabe", "texto": "O aviso chega pelo WhatsApp no horário certo." }
+    ],
+    "conversa": {
+      "titulo": "Um aviso no WhatsApp",
+      "mensagens": [
+        { "de": "sistema", "texto": "Resumo das 7h, filial Centro" },
+        { "de": "sistema", "texto": "Pedidos entregues ontem: 38 de 42\nDevoluções: 2\nDespesas para conferir: 1" },
+        { "de": "sistema", "texto": "Relatório completo em PDF" }
+      ]
+    },
     "recursos": ["Painel das filiais", "Status de pedidos", "Devoluções", "Conferência de despesas", "Relatórios em PDF e Excel", "Avisos pelo WhatsApp"],
     "titulo": "Sistema de Logística",
     "segmento": "Logística e distribuição",
@@ -45,6 +65,12 @@ window.SISTEMAS = [
     "chamada": "Dieta, medidas e evolução de cada paciente no mesmo lugar.",
     "desenho": "nutricionistas",
     "depois": "Plataforma com área do nutricionista e área do paciente.",
+    "diaADia": [
+      { "titulo": "A consulta acontece", "texto": "As medidas e a composição corporal entram no histórico do paciente." },
+      { "titulo": "O plano chega", "texto": "O paciente abre o plano alimentar e os materiais na área dele." },
+      { "titulo": "O dia é anotado", "texto": "O que ele comeu fica no diário alimentar." },
+      { "titulo": "Os dois conversam", "texto": "As dúvidas vão para o chat do sistema, em tempo real." }
+    ],
     "recursos": ["Plano alimentar", "Diário alimentar", "Avaliação e composição corporal", "Prontuário", "Materiais de orientação", "Chat em tempo real"],
     "titulo": "Sistema para Nutricionistas",
     "segmento": "Nutrição",
@@ -60,6 +86,23 @@ window.SISTEMAS = [
     "chamada": "As tarefas repetidas do dia resolvidas numa conversa no Telegram.",
     "desenho": "assistente",
     "depois": "Assistente com inteligência artificial que conversa pelo Telegram.",
+    "diaADia": [
+      { "titulo": "Você pede", "texto": "É só mandar uma mensagem no Telegram." },
+      { "titulo": "Ele procura", "texto": "Consulta os outros sistemas da empresa e responde." },
+      { "titulo": "Você aprova", "texto": "Nada vai para as redes sociais sem o seu ok." },
+      { "titulo": "Ele faz", "texto": "Publica o que você aprovou e aciona as automações." }
+    ],
+    "conversa": {
+      "titulo": "Uma conversa no Telegram",
+      "mensagens": [
+        { "de": "cliente", "texto": "Quantos pedidos estão atrasados hoje?" },
+        { "de": "sistema", "texto": "Dois: o 1042 e o 1051. Os outros estão no prazo." },
+        { "de": "cliente", "texto": "Prepara um post do armário que entregamos ontem" },
+        { "de": "sistema", "texto": "O post está pronto. Posso publicar?" },
+        { "de": "cliente", "texto": "Pode" },
+        { "de": "sistema", "texto": "Publicado." }
+      ]
+    },
     "recursos": ["Aciona automações", "Publica nas redes sociais após aprovação", "Consulta os outros sistemas da empresa"],
     "titulo": "Assistente Virtual com IA",
     "segmento": "Automação",
