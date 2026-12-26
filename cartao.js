@@ -37,11 +37,10 @@ ${imagem
     : s.desenho ? `<img class="system__draw" src="assets/planta/${texto(s.desenho)}.svg" alt="" loading="lazy" width="660" height="740">` : ""}
 <div class="system__body">
 ${etiquetas(s) ? `<p class="system__kind">${etiquetas(s)}</p>\n` : ""}<h3>${texto(titulo(s))}</h3>
-${titulo(s) !== s.nome ? `<p class="system__name">${texto(s.nome)}</p>\n` : ""}<p class="system__problem"><span>O problema</span>${texto(s.problema)}</p>
+<p class="system__problem"><span>O problema</span>${texto(s.problema)}</p>
 <p class="system__solution"><span>A solução</span>${texto(s.solucao)}</p>
 <p class="system__actions"><a class="btn btn--dark" href="sistemas/${pagina(s)}.html" aria-label="Ver detalhes: ${texto(titulo(s))}">Ver detalhes</a>
 ${acao}</p>
-<ul class="tags" aria-label="Tecnologias">${tecnologias(s)}</ul>
 </div>
 </article>`;
   };

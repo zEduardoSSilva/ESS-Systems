@@ -109,7 +109,7 @@ sistemas.forEach((s, i) => {
     titulo: texto(titulo(s)), solucao: texto(s.solucao), problema: texto(s.problema),
     depois: texto(s.depois || s.solucao), url, endereco: base, tecnologias: tecnologias(s),
     etiquetas: etiquetas(s) ? `<p class="system__kind">${etiquetas(s)}</p>` : "",
-    nome: titulo(s) !== s.nome ? `<p class="detail__name">Nome do sistema: ${texto(s.nome)}</p>` : "",
+    nome: titulo(s) !== s.nome ? `<p>Nome original: ${texto(s.nome)}. Feito com:</p>` : "",
     chamada: texto(s.chamada || s.depois || s.solucao),
     // Imagem que aparece quando o endereço desta página é enviado no WhatsApp ou nas redes.
     capa: fs.existsSync(path.join(__dirname, `assets/capas/${nomes[i]}.png`)) ? `assets/capas/${nomes[i]}.png` : "assets/capa.png",
@@ -121,10 +121,12 @@ sistemas.forEach((s, i) => {
       `<li><h3>${texto(d.titulo)}</h3><p>${texto(d.texto)}</p></li>`).join("")}</ol>`) : "",
     // Exemplo de mensagens, sempre com dados inventados: "de" é "cliente" ou "sistema".
     conversa: s.conversa ? `<section class="section section--console"><div class="wrap talk"><div><h2>${texto(s.conversa.titulo)}</h2><p>Exemplo com dados inventados.</p></div><ul class="talk__list">${s.conversa.mensagens.map((m, k, todas) =>
-      `<li${m.de === "cliente" ? ' class="talk__client"' : ""}>${todas[k - 1]?.de === m.de ? "" : `<span class="talk__who">${m.de === "cliente" ? "Você" : texto(s.nome)}</span>`}${texto(m.texto)}</li>`).join("")}</ul></div></section>` : "",
+      `<li${m.de === "cliente" ? ' class="talk__client"' : ""}>${todas[k - 1]?.de === m.de ? "" : `<span class="talk__who">${m.de === "cliente" ? "Você" : texto(titulo(s))}</span>`}${texto(m.texto)}</li>`).join("")}</ul></div></section>` : "",
     // Sem número: abre o WhatsApp de quem está na página para escolher o contato.
     enviar: texto(`https://wa.me/?text=${encodeURIComponent(`${titulo(s)}: ${s.chamada || s.depois || s.solucao}\n${base}/${nomes[i]}`)}`),
-    recursos: s.recursos?.length ? `<ul class="checks">${s.recursos.map((r) => `<li>${texto(r)}</li>`).join("")}</ul>` : "",
+    convite: texto(s.convite || "Quer um sistema assim na sua empresa?"),
+    // Cada função: o nome e uma frase que diz o que o cliente ganha com ela.
+    recursos: s.recursos?.length ? `<ul class="checks">${s.recursos.map((r) => `<li>${texto(r.nome)}<span>${texto(r.texto)}</span></li>`).join("")}</ul>` : "",
     telas: telas.length ? secao("Telas", `${s.telasNota ? `<p>${texto(s.telasNota)}</p>` : ""}<div class="screens">${telas.map((t) =>
       `<figure${t.menor ? ' class="screens__half"' : ""}><a href="${texto(imagemDaPagina(t.imagem))}" target="_blank" rel="noopener"><img src="${texto(imagemDaPagina(t.imagem))}" alt="${texto(`${t.legenda || `Tela do ${titulo(s)}.`} Abre maior.`)}"${t.largura && t.altura ? ` width="${+t.largura}" height="${+t.altura}"` : ""} loading="lazy"></a>${t.legenda ? `<figcaption>${texto(t.legenda)}</figcaption>` : ""}</figure>`).join("")}</div>`, "telas") : "",
     resultado: s.resultado ? secao("Resultado", `<p class="hero__lead">${texto(s.resultado)}</p>`) : "",

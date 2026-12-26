@@ -19,7 +19,7 @@ A versão nova aparece para todos em 1 a 2 minutos. O desenho do card fica no `c
 
 Campos opcionais de cada sistema, só no arquivo: `pagina` (nome do endereço), `situacao`,
 `desenho` (estação da planta: `logistica`, `marcenaria`, `nutricionistas` ou `assistente`),
-`depois` e `recursos` (textos da página do sistema), `diaADia` (quatro passos), `conversa` (exemplo de
+`depois` e `recursos` (lista com `nome` e `texto`), `convite` (a pergunta do fim da página), `diaADia` (quatro passos), `conversa` (exemplo de
 mensagens, sempre com dados inventados), `telas` (lista com `imagem` e `legenda`)
 e `resultado`. A parte sem conteúdo não aparece.
 

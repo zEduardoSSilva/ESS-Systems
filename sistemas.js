@@ -13,8 +13,15 @@ window.SISTEMAS = [
       { "titulo": "O material acompanha", "texto": "O almoxarifado fica no mesmo lugar que os pedidos." },
       { "titulo": "O móvel sai", "texto": "O despacho fica marcado, e o painel mostra o que está atrasado." }
     ],
-    "recursos": ["Pedidos e etiquetas", "Acompanhamento da produção", "Almoxarifado", "Despacho", "Painel de gestão"],
+    "recursos": [
+      { "nome": "Pedidos e etiquetas", "texto": "Cada peça sai com uma etiqueta com o código dela." },
+      { "nome": "Acompanhamento da produção", "texto": "Você vê em que etapa está cada peça." },
+      { "nome": "Almoxarifado", "texto": "O material fica no mesmo lugar que os pedidos." },
+      { "nome": "Despacho", "texto": "Fica marcado o que já saiu." },
+      { "nome": "Painel de gestão", "texto": "Mostra os pedidos atrasados e o tempo de cada etapa." }
+    ],
     "titulo": "Sistema para Marcenaria",
+    "convite": "Quer um sistema assim na sua marcenaria?",
     "segmento": "Marcenaria",
     "problema": "Marcenaria controlando pedidos, produção e estoque em papel, sem saber em que etapa está cada móvel.",
     "solucao": "Sistema para marcenaria com pedidos e etiquetas, acompanhamento da produção, almoxarifado, despacho e painel de gestão.",
@@ -50,8 +57,16 @@ window.SISTEMAS = [
         { "de": "sistema", "texto": "Relatório completo em PDF" }
       ]
     },
-    "recursos": ["Painel das filiais", "Status de pedidos", "Devoluções", "Conferência de despesas", "Relatórios em PDF e Excel", "Avisos pelo WhatsApp"],
+    "recursos": [
+      { "nome": "Painel das filiais", "texto": "O andamento de cada filial numa tela." },
+      { "nome": "Status de pedidos", "texto": "A situação de cada pedido, sem perguntar no grupo." },
+      { "nome": "Devoluções", "texto": "Num lugar só, fora da planilha." },
+      { "nome": "Conferência de despesas", "texto": "As despesas ficam junto da operação, prontas para conferir." },
+      { "nome": "Relatórios em PDF e Excel", "texto": "Saem sozinhos, sem ninguém montar à mão." },
+      { "nome": "Avisos pelo WhatsApp", "texto": "A equipe recebe o recado no horário certo." }
+    ],
     "titulo": "Sistema de Logística",
+    "convite": "Quer um sistema assim na sua operação?",
     "segmento": "Logística e distribuição",
     "problema": "Rotina de centro de distribuição controlada em planilhas e mensagens soltas: status de pedidos, devoluções e despesas sem visão única, e relatórios montados à mão todo dia.",
     "solucao": "Sistema de gestão logística com painel das filiais, status de pedidos, devoluções e conferência de despesas. Gera relatórios em PDF e Excel sozinho e avisa a equipe pelo WhatsApp no horário certo.",
@@ -71,13 +86,21 @@ window.SISTEMAS = [
       { "titulo": "O dia é anotado", "texto": "O que ele comeu fica no diário alimentar." },
       { "titulo": "Os dois conversam", "texto": "As dúvidas vão para o chat do sistema, em tempo real." }
     ],
-    "recursos": ["Plano alimentar", "Diário alimentar", "Avaliação e composição corporal", "Prontuário", "Materiais de orientação", "Chat em tempo real"],
+    "recursos": [
+      { "nome": "Plano alimentar", "texto": "O paciente abre o plano na área dele." },
+      { "nome": "Diário alimentar", "texto": "O paciente anota o que comeu, e você acompanha." },
+      { "nome": "Avaliação e composição corporal", "texto": "As medidas entram no histórico a cada consulta." },
+      { "nome": "Prontuário", "texto": "O histórico do paciente fica num lugar só." },
+      { "nome": "Materiais de orientação", "texto": "As orientações ficam sempre à mão do paciente." },
+      { "nome": "Chat em tempo real", "texto": "As dúvidas ficam no sistema, fora do seu WhatsApp." }
+    ],
     "titulo": "Sistema para Nutricionistas",
+    "convite": "Quer um sistema assim no seu consultório?",
     "segmento": "Nutrição",
     "problema": "Nutricionista acompanhando pacientes por WhatsApp, PDF e planilha, sem histórico organizado de dieta, medidas e evolução.",
     "solucao": "Plataforma com área do nutricionista e área do paciente: plano alimentar, diário alimentar, avaliação e composição corporal, prontuário, materiais de orientação e chat em tempo real.",
     "tecnologias": ["React", "TypeScript", "Firebase", "Tailwind CSS"],
-    "link": "https://nutrivida-health-hub-02073918.web.app/",
+    "link": "",
     "imagem": ""
   },
   {
@@ -103,8 +126,13 @@ window.SISTEMAS = [
         { "de": "sistema", "texto": "Publicado." }
       ]
     },
-    "recursos": ["Aciona automações", "Publica nas redes sociais após aprovação", "Consulta os outros sistemas da empresa"],
+    "recursos": [
+      { "nome": "Aciona automações", "texto": "Você pede na conversa, e a tarefa roda." },
+      { "nome": "Publica nas redes sociais após aprovação", "texto": "Nada vai ao ar sem o seu ok." },
+      { "nome": "Consulta os outros sistemas da empresa", "texto": "Responde com a informação que está neles." }
+    ],
     "titulo": "Assistente Virtual com IA",
+    "convite": "Quer um assistente assim na sua empresa?",
     "segmento": "Automação",
     "problema": "Tarefas repetitivas tomando o dia: responder mensagens, postar nas redes, buscar informação em vários sistemas.",
     "solucao": "Assistente com inteligência artificial que conversa pelo Telegram, aciona automações, publica nas redes sociais após aprovação e consulta os outros sistemas da empresa.",
