@@ -12,7 +12,7 @@
   }
 
   const titulo = (s) => s.titulo || s.nome;
-  const etiquetas = (s) => [s.segmento, s.situacao].filter(Boolean).map(texto).join(" · ");
+  const etiquetas = (s) => [s.segmento && texto(s.segmento), s.situacao && `<span class="system__live">${texto(s.situacao)}</span>`].filter(Boolean).join(" ");
   const tecnologias = (s) => (s.tecnologias || []).map((t) => `<li>${texto(t)}</li>`).join("");
 
   // Nome do arquivo da página: o campo "pagina" ou, sem ele, o nome sem acento nem espaço.

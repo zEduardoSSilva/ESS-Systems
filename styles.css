@@ -145,6 +145,8 @@ figure.run { margin-left: auto; margin-right: auto; }
 .system__shot figcaption { margin-top: 10px; color: #50555a; }
 .system h3 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); margin: 0; }
 .system__kind { margin: 0 0 8px; font-weight: 600; }
+.system__live { display: inline-block; margin-left: 10px; padding: 3px 12px; background: var(--console); color: #fff; font-size: 1rem; line-height: 1.4; }
+.system__live::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; background: var(--sinal); }
 .system__problem, .system__solution { margin: 20px 0 0; }
 .system__problem span, .system__solution span { display: block; font-weight: 700; }
 .system__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin: 28px 0 0; }
