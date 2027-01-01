@@ -110,6 +110,49 @@
       </div>
     </section>
 
+    <!-- EXEMPLO DE CORES: a troca é só CSS (ver "Exemplo de cores" no styles.css). Demonstração: nenhum sistema tem essa opção pronta. -->
+    <section id="cores" class="section section--console">
+      <div class="wrap">
+        <header class="section__head">
+          <h2>Como ficaria nas cores da sua empresa?</h2>
+          <p>Escolha uma paleta e veja a mesma tela mudar.</p>
+        </header>
+        <div class="demo">
+          <fieldset class="palettes">
+            <legend>Paleta da tela</legend>
+            <label class="palette palette--grafite"><input type="radio" name="paleta" value="grafite" checked><span class="palette__bar" aria-hidden="true"><i></i><i></i><i></i></span>Grafite</label>
+            <label class="palette palette--noite"><input type="radio" name="paleta" value="noite"><span class="palette__bar" aria-hidden="true"><i></i><i></i><i></i></span>Noite</label>
+            <label class="palette palette--marinho"><input type="radio" name="paleta" value="marinho"><span class="palette__bar" aria-hidden="true"><i></i><i></i><i></i></span>Marinho</label>
+            <label class="palette palette--madeira"><input type="radio" name="paleta" value="madeira"><span class="palette__bar" aria-hidden="true"><i></i><i></i><i></i></span>Madeira</label>
+          </fieldset>
+          <div class="screen" role="img" aria-label="Tela de exemplo de um sistema de pedidos, com as cores da paleta escolhida">
+            <div class="screen__side">
+              <strong>Sua empresa</strong>
+              <span class="is-on">Painel</span><span>Pedidos</span><span>Produção</span><span>Estoque</span>
+            </div>
+            <div class="screen__main">
+              <div class="screen__head"><strong>Pedidos da semana</strong><span class="screen__btn">Novo pedido</span></div>
+              <div class="screen__cards">
+                <div><span>Em aberto</span><b>12</b></div>
+                <div><span>Em produção</span><b>7</b></div>
+                <div><span>Prontos</span><b>5</b></div>
+              </div>
+              <div class="screen__row">
+                <div class="screen__chart"><span>Entregas por dia</span><div><i class="b5"></i><i class="b7"></i><i class="b4"></i><i class="b8"></i><i class="b6"></i></div></div>
+                <div class="screen__list">
+                  <p><span>Pedido 210</span><em>Pronto</em></p>
+                  <p><span>Pedido 211</span>Na produção</p>
+                  <p><span>Pedido 212</span>Na produção</p>
+                  <p><span>Pedido 213</span>Em aberto</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="demo__note">É só uma demonstração, com dados inventados. No seu projeto, as cores são combinadas com você.</p>
+      </div>
+    </section>
+
     <!-- COMO TRABALHO (sequência real, por isso numerada) -->
     <section id="como-trabalho" class="section">
       <div class="wrap">
