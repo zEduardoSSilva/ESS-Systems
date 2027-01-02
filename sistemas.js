@@ -72,7 +72,7 @@ window.SISTEMAS = [
     "problema": "Rotina de centro de distribuição controlada em planilhas e mensagens soltas: status de pedidos, devoluções e despesas sem visão única, e relatórios montados à mão todo dia.",
     "solucao": "Sistema de gestão logística com painel das filiais, status de pedidos, devoluções e conferência de despesas. Gera relatórios em PDF e Excel sozinho e avisa a equipe pelo WhatsApp no horário certo.",
     "tecnologias": ["React", "TypeScript", "Node.js", "n8n", "WhatsApp"],
-    "link": "",
+    "link": "https://logistics-control-ess.duckdns.org/",
     "imagem": ""
   },
   {
