@@ -1,4 +1,4 @@
-/* ESS Systems, visual Sala de controle: cinza de máquina, preto e laranja, letras modulares e a planta em perspectiva.
+/* Nexus Systems, visual Sala de controle: cinza de máquina, preto e laranja, letras modulares e a planta em perspectiva.
    Fontes hospedadas no próprio site (licença OFL em assets/fontes). */
 @font-face {
   font-family: "Tektur"; font-weight: 400 900; font-display: swap;
@@ -53,7 +53,7 @@ a { color: inherit; text-underline-offset: 0.25em; }
 /* Topo */
 .topbar { position: sticky; top: 0; z-index: 50; background: var(--console); }
 .topbar__inner { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
-.brand { display: inline-flex; align-items: center; gap: 12px; font: 700 1.25rem/1 var(--modular); text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 12px; font: 700 1.25rem/1 var(--modular); text-decoration: none; white-space: nowrap; }
 .brand__mark { width: 28px; height: 28px; fill: var(--gelo); }
 .brand__mark rect { rx: 0; }
 .brand__mark rect:nth-child(2) { fill: var(--sinal); }
@@ -321,6 +321,9 @@ body:has(.zap) .footer { padding-bottom: 92px; }
 }
 /* Tela estreita: fica só o botão de contato; os outros sistemas estão no fim da página. */
 @media (max-width: 560px) { .nav--page .back { display: none; } }
+/* O nome e os botões do topo cabem na mesma linha: no tablet em pé e nos celulares mais estreitos */
+@media (min-width: 761px) and (max-width: 860px) { .topbar .nav { gap: 12px; } .topbar .nav__cta { padding: 8px 12px; } }
+@media (max-width: 380px) { .brand { gap: 8px; font-size: 1rem; } .brand__mark { width: 24px; height: 24px; } .nav.nav--page .nav__cta { padding: 10px 8px; } }
 @media (max-width: 440px) { .run__steps { grid-template-columns: minmax(0, 1fr); row-gap: 20px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

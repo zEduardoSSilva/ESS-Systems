@@ -53,7 +53,7 @@ const dados = (o) => `<script type="application/ld+json">${JSON.stringify({ "@co
 const fixo = (link) => link ? `<a class="zap" href="${texto(link)}" target="_blank" rel="noopener">Chamar no WhatsApp</a>` : "";
 
 /* Contatos do site.js: só entra o que estiver preenchido de verdade */
-const zapGeral = linkWhatsApp("Oi, Eduardo! Vi o site da ESS Systems e quero conversar sobre um projeto.");
+const zapGeral = linkWhatsApp("Oi, Eduardo! Vi o site da Nexus Systems e quero conversar sobre um projeto.");
 const email = /^[^\s@"<>]+@[^\s@"<>]+\.[^\s@"<>]+$/.test(SITE.email || "") ? SITE.email : "";
 const linkedin = /^https:\/\/([a-z]+\.)?linkedin\.com\/(in|company)\/[^\s"<>]+$/.test(SITE.linkedin || "") ? SITE.linkedin : "";
 const telefone = SITE.whatsapp.replace(/\D/g, "").replace(/^55(\d{2})(\d{4,5})(\d{4})$/, "($1) $2-$3");
@@ -77,7 +77,7 @@ gravar("index.html", preencher(inicial, {
   endereco: base,
   planta: planta.planta().svg,
   dados: dados({
-    "@type": "Organization", name: "ESS Systems", url: `${base}/`, logo: `${base}/assets/capa.png`,
+    "@type": "Organization", name: "Nexus Systems", url: `${base}/`, logo: `${base}/assets/capa.png`,
     description: "Sistemas sob medida para empresas.",
   }),
   contatos, contatoTexto, fixo: fixo(zapGeral),
@@ -135,7 +135,7 @@ sistemas.forEach((s, i) => {
     dados: dados({
       "@type": "SoftwareApplication", name: titulo(s), alternateName: s.nome, url, description: s.solucao,
       applicationCategory: "BusinessApplication", operatingSystem: "Web",
-      creator: { "@type": "Organization", name: "ESS Systems", url: `${base}/` },
+      creator: { "@type": "Organization", name: "Nexus Systems", url: `${base}/` },
     }),
   }));
 });

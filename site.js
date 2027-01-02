@@ -1,7 +1,7 @@
 // Dados do site que aparecem em mais de um lugar. Troque só aqui.
 window.SITE = {
   // Endereço público, sem barra no final. Muda aqui quando houver domínio próprio.
-  "endereco": "https://systems-ess.duckdns.org",
+  "endereco": "https://nexus-system-ess.duckdns.org",
   // WhatsApp com 55 e DDD, só números. Vazio ou de exemplo: o botão fixo e o
   // pedido de orçamento ficam fora do site.
   "whatsapp": "",

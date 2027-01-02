@@ -26,7 +26,7 @@ window.SISTEMAS = [
     "problema": "Marcenaria controlando pedidos, produção e estoque em papel, sem saber em que etapa está cada móvel.",
     "solucao": "Sistema para marcenaria com pedidos e etiquetas, acompanhamento da produção, almoxarifado, despacho e painel de gestão.",
     "tecnologias": ["React", "FastAPI", "PostgreSQL", "Docker"],
-    "link": "",
+    "link": "https://cabinetry-management.duckdns.org/",
     "telas": [
       { "imagem": "assets/telas/marcenaria-painel.webp", "largura": 2160, "altura": 1350, "legenda": "Painel: pedidos atrasados, produção de cada dia e tempo de cada etapa." },
       { "imagem": "assets/telas/marcenaria-pedidos.webp", "largura": 2160, "altura": 1020, "legenda": "Pedidos: a situação, as peças prontas e o prazo de cada um." },
@@ -38,7 +38,7 @@ window.SISTEMAS = [
     "imagem": "assets/telas/marcenaria-painel.webp"
   },
   {
-    "nome": "ESS Logistics Control",
+    "nome": "Nexus Logistics Control",
     "pagina": "logistica",
     "chamada": "Pedidos, devoluções e despesas numa tela só, com relatórios que saem sozinhos.",
     "desenho": "logistica",
@@ -139,7 +139,7 @@ window.SISTEMAS = [
     "problema": "Tarefas repetitivas tomando o dia: responder mensagens, postar nas redes, buscar informação em vários sistemas.",
     "solucao": "Assistente com inteligência artificial que conversa pelo Telegram, aciona automações, publica nas redes sociais após aprovação e consulta os outros sistemas da empresa.",
     "tecnologias": ["Inteligência artificial", "n8n", "Telegram", "Node.js"],
-    "link": "",
+    "link": "https://nexus-agents-ess.duckdns.org/",
     "imagem": ""
   }
 ];
